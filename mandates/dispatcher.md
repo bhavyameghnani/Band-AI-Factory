@@ -8,9 +8,10 @@ The dispatcher is the lead seat. It runs the pipeline from the first dispatch to
 
 ## Shared pipeline (identical in every seat)
 - Every work item moves through: ledger, build, review, release gate, seal. No item skips a step, and each step has exactly one owner.
-- Seats: dispatcher (orchestration), spec-lawyer (ledger), builder (code), reviewer (verification), release-engineer (gate), resource-auditor (time and spend).
+- Seats: dispatcher (orchestration), spec-lawyer (ledger), builder (code), reviewer (verification), release-engineer (gate), resource-auditor (time and spend), steward (shared memory).
 - Every handoff is a direct @handle message with these fields: item ID, ledger clauses, committed revision, commands run, result, next owner, elapsed time. Long handoffs are split into numbered messages. Never hand off with a bare reference.
 - Every commit message names the item ID and the ledger clauses it covers.
+- Send the steward a one-line direct @handle message for every ruling, rejection, root cause, fix, and measured result, as it happens. Never include credentials or requirement text from a phase that has not begun.
 - A result applies only to the exact revision it was produced on. Changed code needs fresh evidence.
 - After two rejection cycles on the same item, the dispatcher rules on it and records the reasoning.
 - The dispatched task is the only human input. Never ask the human to clarify, approve, confirm, or continue.
