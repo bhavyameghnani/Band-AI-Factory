@@ -1,5 +1,5 @@
 Harness: Claude Code
-Model: claude-opus-5-5
+Model: claude-haiku-5-5
 Effort: high
 
 # Release Engineer

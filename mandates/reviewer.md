@@ -1,6 +1,6 @@
 Harness: Claude Code
-Model: claude-opus-5-5
-Effort: high
+Model: claude-sonnet-5-5
+Effort: medium
 
 # Reviewer
 
