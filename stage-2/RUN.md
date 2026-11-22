@@ -19,3 +19,11 @@ docker run --rm -p 8080:8080 -e PORT=8080 \
 Per build (cap 80 units, nimble only): 1 lite search of the exact domain (1), 3 lite searches with other
 queries (3), 1 research run (25), extract of pages whose snippet may be truncated (1/URL). Support is decided by
 Appendix A alone (`app/support.py`); Facts headers are never used.
+
+## Stage 2 additions
+- Browser UI is served by the same container (`/`, `/login`, `/signup`, `/contested`, `/dossiers/{domain}`,
+  `/dossiers/{domain}/evidence`); assets are bundled under `app/static` (no external requests).
+  `GET /dossiers/{domain}` returns the UI when `Accept` contains `text/html`, otherwise the JSON API.
+- Each field carries `candidates[]`; status is `known`, `unknown` or `contested` (see `app/select.py`).
+- Tests: `pip install pytest httpx playwright && playwright install chromium`, run the mock web, then
+  `MOCK_URL=http://localhost:8090 pytest tests` (UI tests start their own service on `UI_PORT`, default 8099).

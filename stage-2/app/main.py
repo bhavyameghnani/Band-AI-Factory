@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from . import engine
 from .select import build_field, from_stage1_field
@@ -513,8 +513,42 @@ async def refresh(domain: str, request: Request):
     return JSONResponse(resp, status_code=202)
 
 
+STATIC = os.path.join(os.path.dirname(__file__), "static")
+_assets = {}
+
+
+def _asset(name: str) -> bytes:
+    if name not in _assets:
+        with open(os.path.join(STATIC, name), "rb") as fh:
+            _assets[name] = fh.read()
+    return _assets[name]
+
+
+def shell() -> Response:
+    return Response(_asset("index.html"), media_type="text/html; charset=utf-8", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/static/{name}")
+async def static_file(name: str):
+    if name not in ("app.js", "app.css"):
+        raise ApiError(404, "not_found", "no such asset")
+    mt = "text/javascript; charset=utf-8" if name.endswith(".js") else "text/css; charset=utf-8"
+    return Response(_asset(name), media_type=mt, headers={"Cache-Control": "no-cache"})
+
+
+for _route in ("/", "/login", "/signup", "/contested"):
+    app.add_api_route(_route, lambda: shell(), methods=["GET"], include_in_schema=False)
+
+
+@app.get("/dossiers/{domain}/evidence")
+async def evidence_page(domain: str):
+    return shell()
+
+
 @app.get("/dossiers/{domain}")
 async def get_dossier(domain: str, request: Request):
+    if "text/html" in request.headers.get("accept", "").lower():
+        return shell()  # browser route: the page itself authenticates against the JSON API
     auth(request)
     dom = normalise_domain(domain)
     with store.lock:
