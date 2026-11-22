@@ -392,3 +392,15 @@ def test_upgrade_from_stage1_export(c):
     c.post(f"/dossiers/{D}/refresh", headers={**h, "Idempotency-Key": "new"})
     d3 = wait_ready(c, h)
     assert all(cd["kind"] is not None for f in d3["fields"].values() for cd in f["candidates"])
+
+
+def test_permanent_rate_limit_costs_only_served_calls(c):
+    """M2-08/R17/I26: 429 costs 0 and is retried (4 attempts, >=1.1s apart); spent_units == mock cost."""
+    h = login(c)
+    mock("/_mock/faults", {"provider": "nimble", "methods": ["search", "extract", "research"], "mode": "rate_limit"})
+    c.post("/dossiers", headers={**h, "Idempotency-Key": "k"}, json={"domain": D})
+    d = wait_ready(c, h, t=60)
+    log = mock("/_mock/log")["calls"]
+    assert d["state"] == "ready" and d["spent_units"] == sum(x["cost"] for x in log) <= 80
+    assert all(x["cost"] == 0 for x in log if x["status"] == 429)
+    assert sum(1 for x in log if x["method"] == "search" and x["query"] == D and x["status"] == 200) == 1
