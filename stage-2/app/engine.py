@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from . import support
+from .select import build_field, host_domain, page_kind, published_out
 from .support import FIELDS, collapse, company_name
 
 CAP = 80
@@ -42,7 +43,7 @@ def split_header(text: str) -> tuple[dict[str, str], str]:
     while i < len(lines) and lines[i].strip() != "":
         m = _HEADER.match(lines[i])
         if m:
-            hdr[lines[i].split(":", 1)[0]] = lines[i].split(":", 1)[1].strip()
+            hdr.setdefault(lines[i].split(":", 1)[0], lines[i].split(":", 1)[1].strip())
         i += 1
     return hdr, "\n".join(lines[i + 1:])
 
@@ -104,6 +105,7 @@ class Gather:
         self.pages: dict[str, dict[str, Any]] = {}  # url -> {prose, complete, header, full}
         self.search_urls: list[str] = []
         self.claims: list[dict[str, Any]] = []
+        self.claims_all = self.claims
         self.t0 = time.monotonic()
         self.closed = False
 
@@ -203,18 +205,17 @@ class Gather:
         structured = r.structured if isinstance(r.structured, dict) else {}
         for c in r.citations:
             f = (c.field or "").replace("$.", "")
-            if f in FIELDS and c.url and c.snippet:
-                self.claims.append({"field": f, "url": c.url, "excerpt": c.snippet, "value": structured.get(f)})
+            if c.url:
+                self.claims.append({"field": f, "url": c.url, "excerpt": c.snippet or "", "value": structured.get(f)})
 
     # --------------------------------------------------------------- run
     def run(self):
         try:
-            with ThreadPoolExecutor(max_workers=5) as pool:
+            with ThreadPoolExecutor(max_workers=4) as pool:
                 futs = [pool.submit(self.search, self.domain),
                         pool.submit(self.research),
                         pool.submit(self.search, f"{self.title} headquarters city CEO founded year"),
-                        pool.submit(self.search, f"{self.title} funding raised employees headcount legal name"),
-                        pool.submit(self.search, f"{self.domain} company profile")]
+                        pool.submit(self.search, f"{self.title} funding raised employees headcount legal name")]
                 for f in futs:
                     f.result()
             if self.ctx.cancelled():
@@ -229,73 +230,50 @@ class Gather:
 
     def _needs_full(self, url: str) -> bool:
         p = self.pages.get(url)
-        return not (p and (p["full"] or p["complete"]))
+        return not (p and p["full"])
 
     def _extraction(self):
+        """Read every evidence page in full (plain nimble extract, 1 unit/URL), cheapest-first priority:
+        research-cited pages, then pages on the company domain, then other search results by rank."""
         order: list[str] = []
-        # research-cited pages first, unless their excerpt is already confirmed in a served text
-        for c in self.claims:
-            if self._excerpt_in_page(c["url"], c["excerpt"]):
-                continue
-            if c["url"] not in order and self._needs_full(c["url"]):
-                order.append(c["url"])
-        for u in self.search_urls:
+
+        def push(u):
             if u not in order and self._needs_full(u):
                 order.append(u)
+        for c in self.claims_all:
+            push(c["url"])
+        for u in self.search_urls:
+            if host_domain(u) == self.domain:
+                push(u)
+        for u in self.search_urls:
+            push(u)
         batches = [order[i:i + BATCH] for i in range(0, len(order), BATCH)]
         if batches:
             with ThreadPoolExecutor(max_workers=len(batches)) as pool:
                 list(pool.map(self.extract, batches))
-        # research citations still unverified and not yet requested once: nothing further (never pay twice)
-
-    def _excerpt_in_page(self, url: str, excerpt: str) -> bool:
-        p = self.pages.get(url)
-        if not p:
-            return False
-        prose = collapse(p["prose"])
-        return collapse(excerpt) in prose
 
     # --------------------------------------------------------------- decide
     def decide(self) -> dict[str, dict]:
-        cands: dict[str, dict[Any, list[tuple[str, str, float | None]]]] = {f: {} for f in FIELDS}
-
-        def add(field, value, url, excerpt, ts):
-            lst = cands[field].setdefault(value, [])
-            if all(u != url for u, _, _ in lst):
-                lst.append((url, excerpt, ts))
-
-        for url, p in self.pages.items():
-            if not p.get("searched"):
+        with self.lock:
+            pages = {u: dict(p) for u, p in self.pages.items()}
+            claim_urls = {c["url"] for c in self.claims_all}
+        retrieved = self.ctx.build_time
+        cands: dict[str, list[dict]] = {f: [] for f in FIELDS}
+        for url in sorted(pages):
+            p = pages[url]
+            if not (p.get("searched") or url in claim_urls):
                 continue
-            ts = _parse_time(p["header"].get("Effective")) or _parse_time(p["header"].get("Published"))
+            hdr = p["header"]
+            kind = page_kind(hdr, url, self.domain)
+            pub = published_out(hdr.get("Published"))
+            seen = set()
             for sent, f, v in support.supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
-                add(f, v, url, sent, ts)
-        for c in self.claims:
-            ex = collapse(c["excerpt"])
-            if not self._excerpt_in_page(c["url"], ex):
-                continue
-            v = support.supported_value(ex, self.domain, c["field"])
-            if v is None or v != c["value"]:
-                continue
-            p = self.pages[c["url"]]
-            ts = _parse_time(p["header"].get("Effective")) or _parse_time(p["header"].get("Published"))
-            add(c["field"], v, c["url"], ex, ts)
-
-        out: dict[str, dict] = {}
-        for f in FIELDS:
-            vals = cands[f]
-            if not vals:
-                out[f] = {"value": None, "status": "unknown", "citations": []}
-                continue
-
-            def key(v):
-                lst = vals[v]
-                latest = max((t for _, _, t in lst if t is not None), default=float("-inf"))
-                return (-len(lst), -latest, str(v))
-            best = sorted(vals, key=key)[0]
-            cites = [{"url": u, "excerpt": e, "provider": "nimble"} for u, e, _ in vals[best][:MAX_CITES]]
-            out[f] = {"value": best, "status": "known", "citations": cites}
-        return out
+                if (f, v) in seen:
+                    continue
+                seen.add((f, v))
+                cands[f].append({"value": v, "url": url, "excerpt": sent, "provider": "nimble", "kind": kind,
+                                 "published_at": pub, "retrieved_at": retrieved})
+        return {f: build_field(cands[f]) for f in FIELDS}
 
 
 def run_build(ctx) -> None:

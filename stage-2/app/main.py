@@ -14,6 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 
 from . import engine
+from .select import build_field, from_stage1_field
 from .support import FIELDS
 
 # An empty base URL counts as "set" for the SDK and breaks every call: never pass it empty.
@@ -101,7 +102,7 @@ def check_pw(password: str, rec: dict) -> bool:
 
 
 def blank_fields():
-    return {f: {"value": None, "status": "unknown", "citations": []} for f in FIELDS}
+    return {f: build_field([]) for f in FIELDS}
 
 
 class Store:
@@ -301,6 +302,7 @@ async def export_state():
             "idempotency": [{"user": k[0], "method": k[1], "path": k[2], "key": k[3], "fp": v["fp"],
                              "body": copy.deepcopy(v["body"])} for k, v in store.idem.items()],
             "next_dossier": store.next_dossier,
+            "schema": 2,
         }
         return {"track": "dossier", "format_version": 1, "state": json.loads(json.dumps(state))}
 
@@ -333,13 +335,26 @@ def parse_state(st) -> dict:
             if d["researched_at"] is not None:
                 parse_rfc3339(d["researched_at"])
             dom = normalise_domain(d["domain"])
+            fields = {}
             for f in FIELDS:
                 fv = d["fields"][f]
-                if fv["status"] not in ("known", "unknown") or not isinstance(fv["citations"], list):
+                if fv["status"] not in ("known", "unknown", "contested") or not isinstance(fv["citations"], list):
                     raise _bad_state()
+                if "candidates" in fv:  # stage-2 state
+                    if not isinstance(fv["candidates"], list):
+                        raise _bad_state()
+                    for c in fv["candidates"]:
+                        for k in ("value", "url", "excerpt", "provider", "kind", "published_at", "retrieved_at",
+                                  "selected"):
+                            if k not in c:
+                                raise _bad_state()
+                    fields[f] = copy.deepcopy(fv)
+                else:  # stage-1 export: candidates derive from the stored citations
+                    fields[f] = from_stage1_field(fv, d["researched_at"])
+            d = {**d, "fields": fields}
             dossiers[dom] = {"id": d["id"], "domain": dom, "state": d["state"], "last_state": d.get("last_state"),
                              "researched_at": d["researched_at"], "spent": d["spent"], "spent_before": d["spent"],
-                             "fields": copy.deepcopy(d["fields"]), "build_time": None}
+                             "fields": d["fields"], "build_time": None}
         idem = {}
         for r in st["idempotency"]:
             if r["user"] not in users:
