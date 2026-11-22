@@ -92,6 +92,12 @@ def _refused(exc: BaseException) -> bool:
     return getattr(exc, "status_code", None) is not None
 
 
+def _url_refused(f) -> bool:
+    """A per-URL failure that is the provider refusing the call (rate limit / server error), not 'no page'."""
+    sc = getattr(f, "status_code", None)
+    return getattr(f, "kind", None) == "rate_limit" or (sc is not None and (sc == 429 or sc >= 500))
+
+
 class Gather:
     def __init__(self, ctx, domain: str):
         self.ctx = ctx
@@ -179,17 +185,45 @@ class Gather:
                 cur["searched"] = True
 
     def extract(self, urls: list[str]):
-        ru = list(urls)
-        r = self._call(EXTRACT_COST * len(ru), EXTRACT_TIMEOUT, lambda t: self._router().extract(
-            ru, provider="nimble", timeout=t))
-        if r is None:
-            return
-        for d in r.documents:
-            hdr, prose = split_header(d.content or "")
+        """Extract with per-URL accounting: URLs the provider refused (429/5xx) cost nothing and are retried
+        alone after a pause; URLs answered, or answered with no page, cost 1 unit each and are never re-fetched."""
+        pending = list(urls)
+        for attempt in range(ATTEMPTS):
+            if not pending or self.ctx.cancelled() or self.closed:
+                return
+            timeout = self._wait(EXTRACT_TIMEOUT)
+            units = EXTRACT_COST * len(pending)
+            if timeout is None or not self.budget.reserve(units):
+                return
+            try:
+                r = self._router().extract(pending, provider="nimble", timeout=timeout)
+            except BaseException as exc:  # noqa: BLE001
+                if _refused(exc):  # whole call refused: free
+                    self.budget.refund(units)
+                    if attempt + 1 < ATTEMPTS and not self.ctx.cancelled():
+                        time.sleep(RETRY_PAUSE)
+                        continue
+                    return
+                if not self.closed:
+                    self.budget.settle(units)  # no answer / no page for any URL: full cost, never retried
+                return
+            refused = [f.url for f in r.failures if _url_refused(f)]
+            refund = EXTRACT_COST * len(refused)
+            if refund:
+                self.budget.refund(refund)
+            if not self.closed:
+                self.budget.settle(units - refund)
             with self.lock:
-                prev = self.pages.get(d.url, {})
-                self.pages[d.url] = {"prose": prose, "complete": True, "header": hdr, "full": True,
-                                     "searched": prev.get("searched", False)}
+                self.ok += 1
+            for d in r.documents:
+                hdr, prose = split_header(d.content or "")
+                with self.lock:
+                    prev = self.pages.get(d.url, {})
+                    self.pages[d.url] = {"prose": prose, "complete": True, "header": hdr, "full": True,
+                                         "searched": prev.get("searched", False)}
+            pending = refused
+            if pending and attempt + 1 < ATTEMPTS:
+                time.sleep(RETRY_PAUSE)
 
     def research(self):
         schema = {"type": "object", "properties": {

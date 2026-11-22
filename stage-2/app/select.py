@@ -75,14 +75,17 @@ def build_field(cands: list[dict]) -> dict:
                                                    "retrieved_at", "selected")} for c in ordered]}
 
 
-def from_stage1_field(f: dict, researched_at) -> dict:
+def from_stage1_field(f: dict, researched_at, domain: str, field: str) -> dict:
     """Candidates derived from a stage-1 field's stored citations (served page texts are not retained)."""
     if f.get("value") is None or not f.get("citations"):
         return build_field([])
+    from .support import supported_value
     seen, cands = set(), []
     for c in f["citations"]:
         if c["url"] in seen:
             continue
+        if supported_value(c["excerpt"], domain, field) != f["value"]:
+            continue  # R26: skip any excerpt that fails Appendix A for its value; never invent
         seen.add(c["url"])
         cands.append({"value": f["value"], "url": c["url"], "excerpt": c["excerpt"], "provider": c["provider"],
                       "kind": None, "published_at": None, "retrieved_at": researched_at})

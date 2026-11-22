@@ -404,3 +404,37 @@ def test_permanent_rate_limit_costs_only_served_calls(c):
     assert d["state"] == "ready" and d["spent_units"] == sum(x["cost"] for x in log) <= 80
     assert all(x["cost"] == 0 for x in log if x["status"] == 429)
     assert sum(1 for x in log if x["method"] == "search" and x["query"] == D and x["status"] == 200) == 1
+
+
+def test_stage1_import_skips_unsupported_excerpts(c):
+    fx = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures", "stage1_export.json")))
+    ex = json.loads(json.dumps(fx["export"]))
+    dos = [x for x in ex["state"]["dossiers"] if x["domain"] == D][0]
+    dos["fields"]["ceo"]["citations"].append({"url": "https://x.test/1", "excerpt": "Nothing about the chief here.", "provider": "nimble"})
+    dos["fields"]["founded_year"]["citations"][0]["excerpt"] = "Halvorsen Robotics was founded in 1999."  # supports 1999, not the value
+    assert c.post("/_test/import", json=ex).status_code == 204
+    h = {"Authorization": "Bearer " + fx["token"]}
+    d = c.get(f"/dossiers/{D}", headers=h).json()
+    assert all(x["url"] != "https://x.test/1" for x in d["fields"]["ceo"]["candidates"])
+    assert d["fields"]["ceo"]["status"] == "known"
+    f = d["fields"]["founded_year"]
+    assert f["candidates"] == [] and f["status"] == "unknown" and f["value"] is None  # no supported candidate left
+
+
+def test_partial_extract_429_refunded_and_retried(c, monkeypatch):
+    """Reviewer defect: partial extract results. 429'd URLs cost 0 and are retried; spent == mock cost; pages not lost."""
+    h = login(c)
+    mock("/_mock/weather", {"on": True})  # n-th call 429 per traits.json rate_limit (nimble 0.1): partial extract results
+    c.post("/dossiers", headers={**h, "Idempotency-Key": "k"}, json={"domain": D})
+    d = wait_ready(c, h, t=60)
+    log = mock("/_mock/log")["calls"]
+    assert d["state"] == "ready" and d["spent_units"] == sum(x["cost"] for x in log) <= 80
+    answered = {u for x in log if x["method"] == "extract" and x["status"] == 200 for u in x["urls"]}
+    cited = {cd["url"] for f in d["fields"].values() for cd in f["candidates"]}
+    assert cited <= answered | {x["url"] for x in log if x["method"] == "search" for x in x["served"]}
+    mock("/_mock/weather", {"on": False})
+    # reference build without faults finds the same candidates (no page lost to a 429)
+    mock("/_mock/reset", {"epoch": 0})
+    c.post(f"/dossiers/{D}/refresh", headers={**h, "Idempotency-Key": "r"})
+    d2 = wait_ready(c, h)
+    assert d2["fields"] == d["fields"]

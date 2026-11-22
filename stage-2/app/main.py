@@ -350,7 +350,7 @@ def parse_state(st) -> dict:
                                 raise _bad_state()
                     fields[f] = copy.deepcopy(fv)
                 else:  # stage-1 export: candidates derive from the stored citations
-                    fields[f] = from_stage1_field(fv, d["researched_at"])
+                    fields[f] = from_stage1_field(fv, d["researched_at"], dom, f)
             d = {**d, "fields": fields}
             dossiers[dom] = {"id": d["id"], "domain": dom, "state": d["state"], "last_state": d.get("last_state"),
                              "researched_at": d["researched_at"], "spent": d["spent"], "spent_before": d["spent"],
