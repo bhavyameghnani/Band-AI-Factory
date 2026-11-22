@@ -1,0 +1,3 @@
+webrouter[search,extract,research]>=0.12.0
+fastapi>=0.110
+uvicorn>=0.29
