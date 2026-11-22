@@ -108,6 +108,7 @@ class Store:
     def __init__(self):
         self.lock = threading.RLock()
         self.gen = 0
+        self.active = 0  # builds currently running or queued in the pool
         self.clock = None
         self.pool = ThreadPoolExecutor(max_workers=8)
         self.clear()
@@ -129,13 +130,18 @@ class Store:
         d["spent_before"] = d["spent"]
         d["build_time"] = self.now().isoformat()
         ctx = BuildCtx(self, d, self.gen)
+        with self.lock:
+            self.active += 1
         self.pool.submit(self._run, ctx)
 
-    @staticmethod
-    def _run(ctx):
-        if ctx.cancelled():
-            return
-        engine.run_build(ctx)
+    def _run(self, ctx):
+        try:
+            if ctx.cancelled():
+                return
+            engine.run_build(ctx)
+        finally:
+            with self.lock:
+                self.active -= 1
 
 
 class BuildCtx:

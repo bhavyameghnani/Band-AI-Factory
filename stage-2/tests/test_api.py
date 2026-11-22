@@ -30,12 +30,27 @@ FX = {"now": "2026-03-01T09:00:00+00:00", "users": [
 D = "halvorsen-robotics.test"
 
 
+def _drain():
+    """Wait until no build thread of the service is still running (no stray provider calls)."""
+    from app.main import store
+    end = time.time() + 30
+    while time.time() < end:
+        with store.lock:
+            if store.active == 0:
+                return
+        time.sleep(0.1)
+
+
 @pytest.fixture()
 def c():
+    _drain()
     mock("/_mock/reset", {"epoch": 0})
     cl = TestClient(app)
-    assert cl.post("/_test/reset", json=FX).status_code == 204
-    return cl
+    assert cl.post("/_test/reset", json=FX).status_code == 204  # cancels running builds
+    yield cl
+    cl.post("/_test/reset", json=FX)
+    _drain()
+    mock("/_mock/reset", {"epoch": 0})  # clears faults
 
 
 def login(c, who="ada"):
