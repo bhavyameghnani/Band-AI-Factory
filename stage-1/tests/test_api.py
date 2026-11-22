@@ -258,3 +258,31 @@ def test_concurrent(c):
     assert codes.count(202) == 1 and set(codes) <= {200, 202}
     d = wait_ready(c, h)
     assert sum(x["cost"] for x in mock("/_mock/log")["calls"]) == d["spent_units"]
+
+
+def test_build_deadline_slow_provider(c, monkeypatch):
+    """L62: with a slow provider the build still ends by HARD_END (+ small slack), never hangs."""
+    from app import engine
+    monkeypatch.setattr(engine, "HARD_END", 4.0)
+    monkeypatch.setattr(engine, "NO_NEW_CALLS", 3.0)
+    monkeypatch.setattr(engine, "MIN_WAIT", 0.5)
+    h = login(c)
+    mock("/_mock/faults", {"provider": "nimble", "methods": ["search", "research", "extract"], "mode": "delay", "seconds": 10})
+    t0 = time.time()
+    r = c.post("/dossiers", headers={**h, "Idempotency-Key": "k"}, json={"domain": D})
+    assert r.status_code == 202
+    d = wait_ready(c, h, t=30)
+    assert time.time() - t0 < 12
+    assert d["state"] in ("ready", "failed")
+    assert d["spent_units"] <= 80
+
+
+def test_extracts_run_in_parallel(c, monkeypatch):
+    h = login(c)
+    mock("/_mock/faults", {"provider": "nimble", "methods": ["extract"], "mode": "delay", "seconds": 1})
+    t0 = time.time()
+    c.post("/dossiers", headers={**h, "Idempotency-Key": "k"}, json={"domain": D})
+    d = wait_ready(c, h)
+    n = sum(1 for x in mock("/_mock/log")["calls"] if x["method"] == "extract")
+    assert n >= 4 and time.time() - t0 < n  # sequential would take >= n seconds
+    assert d["state"] == "ready"

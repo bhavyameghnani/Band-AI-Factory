@@ -20,6 +20,10 @@ RESEARCH_COST = 25
 SEARCH_TIMEOUT = 45.0
 EXTRACT_TIMEOUT = 60.0
 RESEARCH_TIMEOUT = 150.0
+HARD_END = 270.0       # every build ends (ready/failed) by here
+NO_NEW_CALLS = 200.0   # no new provider call is started after this many seconds
+MIN_WAIT = 30.0        # a call is never abandoned before it has waited this long
+WATCHDOG_SLACK = 15.0  # watchdog fires this long after HARD_END
 RETRY_PAUSE = 1.1
 ATTEMPTS = 4
 BATCH = 5
@@ -100,6 +104,15 @@ class Gather:
         self.pages: dict[str, dict[str, Any]] = {}  # url -> {prose, complete, header, full}
         self.search_urls: list[str] = []
         self.claims: list[dict[str, Any]] = []
+        self.t0 = time.monotonic()
+        self.closed = False
+
+    def _wait(self, base: float):
+        """Timeout for a call about to start, or None when no new call may start any more."""
+        elapsed = time.monotonic() - self.t0
+        if elapsed > NO_NEW_CALLS:
+            return None
+        return max(MIN_WAIT, min(base, HARD_END - elapsed))
 
     # --------------------------------------------------------------- provider calls
     def _router(self):
@@ -108,15 +121,16 @@ class Gather:
             self.router = WebRouter("nimble", provider_config={"nimble": {"max_retries": 0}})
         return self.router
 
-    def _call(self, units: int, fn):
+    def _call(self, units: int, base: float, fn):
         """Run one provider call with admission, retry on refusal, and cost accounting."""
         for attempt in range(ATTEMPTS):
-            if self.ctx.cancelled():
+            if self.ctx.cancelled() or self.closed:
                 return None
-            if not self.budget.reserve(units):
+            timeout = self._wait(base)
+            if timeout is None or not self.budget.reserve(units):
                 return None
             try:
-                res = fn()
+                res = fn(timeout)
             except BaseException as exc:  # noqa: BLE001
                 if _refused(exc):
                     self.budget.refund(units)
@@ -124,17 +138,19 @@ class Gather:
                         time.sleep(RETRY_PAUSE)
                         continue
                     return None
-                self.budget.settle(units)  # no answer / no page served: full cost, never retried
+                if not self.closed:
+                    self.budget.settle(units)  # no answer / no page served: full cost, never retried
                 return None
-            self.budget.settle(units)
+            if not self.closed:
+                self.budget.settle(units)
             with self.lock:
                 self.ok += 1
             return res
         return None
 
     def search(self, query: str):
-        r = self._call(SEARCH_COST, lambda: self._router().search(
-            query, provider="nimble", search_depth="lite", max_results=10, timeout=SEARCH_TIMEOUT))
+        r = self._call(SEARCH_COST, SEARCH_TIMEOUT, lambda t: self._router().search(
+            query, provider="nimble", search_depth="lite", max_results=10, timeout=t))
         if r is None:
             return None
         urls = []
@@ -162,8 +178,8 @@ class Gather:
 
     def extract(self, urls: list[str]):
         ru = list(urls)
-        r = self._call(EXTRACT_COST * len(ru), lambda: self._router().extract(
-            ru, provider="nimble", timeout=EXTRACT_TIMEOUT))
+        r = self._call(EXTRACT_COST * len(ru), EXTRACT_TIMEOUT, lambda t: self._router().extract(
+            ru, provider="nimble", timeout=t))
         if r is None:
             return
         for d in r.documents:
@@ -180,8 +196,8 @@ class Gather:
             "funding_total": {"type": "integer"}}}
         q = (f"Research the company with web domain {self.domain}: its legal name, headquarters city, CEO, "
              f"founding year, headcount range and total equity funding raised.")
-        r = self._call(RESEARCH_COST, lambda: self._router().research(
-            q, provider="nimble", output_schema=schema, timeout=RESEARCH_TIMEOUT))
+        r = self._call(RESEARCH_COST, RESEARCH_TIMEOUT, lambda t: self._router().research(
+            q, provider="nimble", output_schema=schema, timeout=t))
         if r is None:
             return
         structured = r.structured if isinstance(r.structured, dict) else {}
@@ -228,7 +244,7 @@ class Gather:
                 order.append(u)
         batches = [order[i:i + BATCH] for i in range(0, len(order), BATCH)]
         if batches:
-            with ThreadPoolExecutor(max_workers=4) as pool:
+            with ThreadPoolExecutor(max_workers=len(batches)) as pool:
                 list(pool.map(self.extract, batches))
         # research citations still unverified and not yet requested once: nothing further (never pay twice)
 
@@ -286,7 +302,10 @@ def run_build(ctx) -> None:
     """ctx: has .domain, .charge(units), .cancelled(), .finish(ok, fields)."""
     g = Gather(ctx, ctx.domain)
     try:
-        g.run()
+        t = threading.Thread(target=g.run, daemon=True)
+        t.start()
+        t.join(max(0.0, HARD_END + WATCHDOG_SLACK - (time.monotonic() - g.t0)))
+        g.closed = True
         fields = g.decide() if g.ok > 0 else None
         ctx.finish(g.ok > 0, fields)
     except BaseException:  # noqa: BLE001
