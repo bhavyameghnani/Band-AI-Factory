@@ -302,3 +302,43 @@ def test_latest_read_wins(page):
     tid(pg, "dossier-reload").click()
     time.sleep(2.5)
     pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+
+
+CONTRAST_JS = """() => {
+  const lum = c => { const a = c.map(v => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; };
+  const parse = s => { const m = s.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const p = m[1].split(',').map(Number); return {c:p.slice(0,3), a: p.length>3?p[3]:1}; };
+  const bgOf = el => { while (el) { const p = parse(getComputedStyle(el).backgroundColor); if (p && p.a > 0.9) return p.c; el = el.parentElement; } return [255,255,255]; };
+  const bad = [];
+  document.querySelectorAll('body *').forEach(el => {
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+    const st = getComputedStyle(el); const fg = parse(st.color); if (!fg) return;
+    const bg = bgOf(el); const L1 = lum(fg.c), L2 = lum(bg); const r = (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05);
+    const size = parseFloat(st.fontSize), bold = parseInt(st.fontWeight) >= 700;
+    const need = (size >= 24 || (size >= 18.66 && bold)) ? 3 : 4.5;
+    if (r < need) bad.push([el.tagName, el.textContent.trim().slice(0,30), r.toFixed(2)]);
+  });
+  return bad;
+}"""
+
+
+def test_keyboard_focus_and_contrast(page):
+    pg = page
+    pg.goto(BASE + "/signup")
+    assert pg.evaluate(CONTRAST_JS) == []
+    for _ in range(4):  # tab through nav links and form fields: each focused control shows an outline
+        pg.keyboard.press("Tab")
+        assert pg.evaluate("(()=>{const e=document.activeElement;const s=getComputedStyle(e);return s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=2})()")
+    signup(pg)
+    research(pg)
+    pg.wait_for_url(f"**/dossiers/{D}")
+    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    assert pg.evaluate(CONTRAST_JS) == []
+    pg.goto(BASE + f"/dossiers/{D}/evidence")
+    tid(pg, "evidence-hq_city").wait_for()
+    assert pg.evaluate(CONTRAST_JS) == []
+    # keyboard-only: reach and activate the research form on the list
+    pg.goto(BASE + "/")
+    tid(pg, "research-domain").focus()
+    pg.keyboard.type(D)
+    pg.keyboard.press("Enter")
+    pg.wait_for_url(f"**/dossiers/{D}")
