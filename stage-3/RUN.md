@@ -1,37 +1,52 @@
-# Dossier service — stage 1
+# Dossier service — stage 3
 
 Build and start (no manual setup):
 
 ```sh
-docker build -t dossier-stage1 . && \
-docker run --rm -p 8080:8080 -e PORT=8080 \
+docker build -t dossier-stage3 . && \
+docker run -d --name dossier -p 8080:8080 -e PORT=8080 \
   -e NIMBLE_API_KEY=... -e NIMBLE_BASE_URL=... \
-  [-e TAVILY_API_KEY=... -e TAVILY_BASE_URL=...] dossier-stage1
+  [-e TAVILY_API_KEY=... -e TAVILY_BASE_URL=...] dossier-stage3
 ```
 
-- `GET /health` -> 200 `{"status":"ok"}` (no provider call).
+- `GET /health` -> 200 `{"status":"ok"}` (no provider call; only after saved state is loaded).
 - Providers are reached only through `web_router` (`webrouter[search,extract,research]>=0.12.0`).
   Nimble alone suffices; Tavily is never called. Leave `NIMBLE_BASE_URL` unset (never empty) for the live provider.
 - Control endpoints: `POST /_test/reset`, `POST /_test/clock`, `GET /_test/export`, `POST /_test/import`.
-- State is in memory (ephemeral). Tests: `pip install pytest httpx` then `pytest tests` (API tests need the mock web).
+
+## Persistence and restart (stage 3, M3-50 / R34)
+- State is durable. It lives in SQLite (WAL, `synchronous=FULL`) at `$DOSSIER_DATA_DIR/state.db`
+  (default `/app/data`, in the container's writable layer; no volume needed).
+- Every state change (accounts, tokens, dossiers, builds, history, change feed and its `seq`, idempotency records,
+  clock and clock mode) is committed before the HTTP response is sent. Nothing is wiped or reseeded on startup;
+  `/health` answers 200 only after the saved state has loaded.
+- The container may be killed abruptly and restarted with the same filesystem, e.g.
+  `docker kill dossier && docker start dossier`: logins, bearer tokens, dossiers (with and without `as_of`),
+  `/values`, `/history`, `/changes` (same `seq`; new entries continue above it), idempotent replays and the clock
+  all answer as before. A build that was running when the process died is not resumed: that dossier reverts to its
+  last completed build (no history/feed entry, never stuck in `building`).
+- `docker rm` / a new container starts empty; `POST /_test/reset` also clears everything, including the feed.
+
+## API additions over stage 2
+- `GET /dossiers/{domain}?as_of=<RFC 3339>`, `GET /dossiers/{domain}/values?true_at=YYYY-MM-DD&as_of=`,
+  `GET /dossiers/{domain}/history`, `GET /changes?since=&limit=`.
+- Fields gain `true_from` / `learned_at`; a 7th field `executives` (cfo, coo, cto) follows the six.
+- Upgrade: exports of the sealed stage-1 and stage-2 services import. They keep no per-build records, so each
+  imported dossier becomes one synthetic ready build at its `researched_at` (ruling R33).
+
+## Browser UI (stage 2)
+Served by the same container (`/`, `/login`, `/signup`, `/contested`, `/dossiers/{domain}`,
+`/dossiers/{domain}/evidence`); assets are bundled under `app/static` (no external requests).
+`GET /dossiers/{domain}` returns the UI when `Accept` contains `text/html`, otherwise the JSON API.
 
 ## Design notes
-Per build (cap 80 units, nimble only): 1 lite search of the exact domain (1), 3 lite searches with other
-queries (3), 1 research run (25), extract of pages whose snippet may be truncated (1/URL). Support is decided by
-Appendix A alone (`app/support.py`); Facts headers are never used.
+Per build (cap 80 units, nimble only): 1 lite search of the exact domain, 3 lite searches with other queries
+(including one for CFO/COO/CTO), 1 research run (six fields only, 25 units), then a plain extract (1 unit/URL) of
+evidence pages in priority order: research-cited, company-domain, then search rank. Support is decided by
+Appendix A alone (`app/support.py`); `Facts` headers are never used. Selection/status: `app/select.py`;
+history, feed and learned-at: `app/history.py`; durable store: `app/db.py`.
 
-## Stage 2 additions
-- Browser UI is served by the same container (`/`, `/login`, `/signup`, `/contested`, `/dossiers/{domain}`,
-  `/dossiers/{domain}/evidence`); assets are bundled under `app/static` (no external requests).
-  `GET /dossiers/{domain}` returns the UI when `Accept` contains `text/html`, otherwise the JSON API.
-- Each field carries `candidates[]`; status is `known`, `unknown` or `contested` (see `app/select.py`).
-- Tests: `pip install pytest httpx playwright && playwright install chromium`, run the mock web, then
-  `MOCK_URL=http://localhost:8090 pytest tests` (UI tests start their own service on `UI_PORT`, default 8099).
-
-## Stage 3 additions
-- Durable state: SQLite (WAL, synchronous=FULL) under `DOSSIER_DATA_DIR` (default `/app/data`, in the container's writable
-  layer). Every change is committed before its response; the service survives `docker kill` + `docker start`
-  (a build killed mid-run reverts to the last completed build). Start with a fresh container for a clean slate.
-- New endpoints: `GET /dossiers/{d}?as_of=`, `/dossiers/{d}/values?true_at=&as_of=`, `/dossiers/{d}/history`,
-  `/changes?since=&limit=`; fields gain `true_from`/`learned_at`; 7th field `executives` (cfo, coo, cto).
-- Upgrade: stage-1 and stage-2 exports import (stage-2 exports keep no per-build records: one synthetic ready build, R33).
+## Tests
+`pip install pytest httpx playwright && playwright install chromium`, run the mock web, then
+`MOCK_URL=http://localhost:8090 pytest tests` (UI tests start their own service on `UI_PORT`, default 8099; tests use a
+temporary `DOSSIER_DATA_DIR`). Without the mock most tests skip, so run them with it.
