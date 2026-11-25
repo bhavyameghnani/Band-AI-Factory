@@ -298,6 +298,17 @@
         box.appendChild(ul);
         fieldsBox.appendChild(box);
       });
+      var ex = d.fields.executives;  // stage 3: plain markup only, no data-testid (tests count field-* ids)
+      if (ex) {
+        var exBox = h('section', {class: 'card', 'aria-label': 'Other executives'}, h('h2', {}, 'Other executives'));
+        if (ex.value && ex.value.length) {
+          var exList = h('ul', {class: 'cites'});
+          ex.value.forEach(function (m) { exList.appendChild(h('li', {class: 'cite'}, m.name + ' — ' + m.title.toUpperCase())); });
+          exBox.appendChild(exList);
+          if (ex.status === 'contested') exBox.appendChild(h('p', {class: 'meta'}, '⚠ Sources disagree on at least one of these people.'));
+        } else exBox.appendChild(h('div', {class: 'empty'}, 'No CFO, COO or CTO found.'));
+        fieldsBox.appendChild(exBox);
+      }
     }
     function load() {
       var id = ++seq;

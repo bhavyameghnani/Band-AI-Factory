@@ -151,7 +151,7 @@ def test_build_idempotency_and_costs(c):
     c.get(f"/dossiers/{D}", headers=h)
     c.get("/dossiers", headers=h)
     assert len(mock("/_mock/log")["calls"]) == n
-    assert list(d["fields"]) == ["legal_name", "hq_city", "ceo", "founded_year", "headcount_range", "funding_total"]
+    assert list(d["fields"]) == ["legal_name", "hq_city", "ceo", "founded_year", "headcount_range", "funding_total", "executives"]  # 7th field: superseded by stage-3 M3-10
     for f in d["fields"].values():
         assert (f["status"] in ("known", "contested")) == (f["value"] is not None) == bool(f["citations"])  # widened: superseded by stage-2 M2-00/M2-22
     # other user sees the same dossier and may reuse the key string independently

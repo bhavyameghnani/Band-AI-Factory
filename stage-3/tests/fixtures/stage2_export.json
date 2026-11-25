@@ -1,0 +1,382 @@
+{
+ "token": "UTivf8HyAF-LuX1GT7iOOMDhqNkdQdahAkq7Y6o2rFw",
+ "export": {
+  "track": "dossier",
+  "format_version": 1,
+  "state": {
+   "users": [
+    {
+     "id": "u_ada",
+     "email": "ada@example.com",
+     "display_name": "Ada",
+     "salt": "c9fdf15961182b62500707c0d75b049a",
+     "hash": "b9b5bc963bbc4b1fda7b7879b6e22b8e16a23b9d7c315a8ac9fd3d3950cb4ad1d0ccce0a9fac319cb5873ca16b55cf548f8edde5c49fdacaf6f0c3c1f9b8ddd2"
+    }
+   ],
+   "tokens": {
+    "UTivf8HyAF-LuX1GT7iOOMDhqNkdQdahAkq7Y6o2rFw": "u_ada"
+   },
+   "dossiers": [
+    {
+     "id": "d_1",
+     "domain": "halvorsen-robotics.test",
+     "state": "ready",
+     "researched_at": "2026-03-01T09:00:00+00:00",
+     "spent": 49,
+     "fields": {
+      "legal_name": {
+       "value": "Halvorsen Robotics AS",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companies-register.test/entity/84134936/officers",
+         "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+         "provider": "nimble"
+        },
+        {
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Halvorsen Robotics AS",
+         "url": "https://companies-register.test/entity/84134936/officers",
+         "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+         "provider": "nimble",
+         "kind": "filing",
+         "published_at": "2025-07-27T17:45:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        },
+        {
+         "value": "Halvorsen Robotics AS",
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": false
+        }
+       ]
+      },
+      "hq_city": {
+       "value": "Valencia",
+       "status": "contested",
+       "citations": [
+        {
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Valencia",
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        },
+        {
+         "value": "Utrecht",
+         "url": "https://startupindex.test/companies/halvorsen-robotics",
+         "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+         "provider": "nimble",
+         "kind": "aggregator",
+         "published_at": "2025-11-08T08:00:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": false
+        }
+       ]
+      },
+      "ceo": {
+       "value": "Priya Dalton",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://halvorsen-robotics.test/leadership",
+         "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Priya Dalton",
+         "url": "https://halvorsen-robotics.test/leadership",
+         "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      },
+      "founded_year": {
+       "value": 2019,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companies-register.test/entity/84134936",
+         "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": 2019,
+         "url": "https://companies-register.test/entity/84134936",
+         "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+         "provider": "nimble",
+         "kind": "filing",
+         "published_at": "2025-04-14T09:30:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      },
+      "headcount_range": {
+       "value": "1001-5000",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://startupindex.test/companies/halvorsen-robotics",
+         "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "1001-5000",
+         "url": "https://startupindex.test/companies/halvorsen-robotics",
+         "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+         "provider": "nimble",
+         "kind": "aggregator",
+         "published_at": "2025-11-08T08:00:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      },
+      "funding_total": {
+       "value": 75000000,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+         "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": 75000000,
+         "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+         "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+         "provider": "nimble",
+         "kind": "news",
+         "published_at": "2025-04-17T15:30:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      }
+     },
+     "last_state": "ready"
+    },
+    {
+     "id": "d_2",
+     "domain": "pemberton-analytics.test",
+     "state": "ready",
+     "researched_at": "2026-03-01T09:00:00+00:00",
+     "spent": 47,
+     "fields": {
+      "legal_name": {
+       "value": "Pemberton Analytics LLC",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Pemberton Analytics LLC",
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      },
+      "hq_city": {
+       "value": "Galway",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Galway",
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      },
+      "ceo": {
+       "value": "Nadia Varga",
+       "status": "contested",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/leadership",
+         "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Nadia Varga",
+         "url": "https://pemberton-analytics.test/leadership",
+         "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        },
+        {
+         "value": "Priya Mensah",
+         "url": "https://techcurrent.test/2025/05/pemberton-analytics-bets-on-shelf-level-demand-forecasts",
+         "excerpt": "\"Our customers asked for this,\" said Pemberton Analytics CEO Priya Mensah.",
+         "provider": "nimble",
+         "kind": "news",
+         "published_at": "2025-05-13T07:15:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": false
+        }
+       ]
+      },
+      "founded_year": {
+       "value": 2011,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Year established for Pemberton Analytics is 2011.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": 2011,
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Year established for Pemberton Analytics is 2011.",
+         "provider": "nimble",
+         "kind": "aggregator",
+         "published_at": "2026-02-12T13:15:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      },
+      "headcount_range": {
+       "value": "501-1000",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Pemberton Analytics has 669 employees on record.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "501-1000",
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Pemberton Analytics has 669 employees on record.",
+         "provider": "nimble",
+         "kind": "aggregator",
+         "published_at": "2026-02-12T13:15:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      },
+      "funding_total": {
+       "value": 83000000,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+         "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": 83000000,
+         "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+         "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+         "provider": "nimble",
+         "kind": "news",
+         "published_at": "2026-01-28T10:00:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ]
+      }
+     },
+     "last_state": "ready"
+    }
+   ],
+   "idempotency": [
+    {
+     "user": "u_ada",
+     "method": "POST",
+     "path": "/dossiers",
+     "key": "k0",
+     "fp": "{\"domain\":\"halvorsen-robotics.test\"}",
+     "body": {
+      "dossier_id": "d_1",
+      "domain": "halvorsen-robotics.test",
+      "state": "building"
+     }
+    },
+    {
+     "user": "u_ada",
+     "method": "POST",
+     "path": "/dossiers",
+     "key": "k1",
+     "fp": "{\"domain\":\"pemberton-analytics.test\"}",
+     "body": {
+      "dossier_id": "d_2",
+      "domain": "pemberton-analytics.test",
+      "state": "building"
+     }
+    }
+   ],
+   "next_dossier": 3,
+   "schema": 2
+  }
+ }
+}

@@ -11,7 +11,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from . import support
-from .select import build_field, host_domain, page_kind, published_out
+from .select import host_domain, page_kind, page_true_from, published_out
 from .support import FIELDS, collapse, company_name
 
 CAP = 80
@@ -245,11 +245,12 @@ class Gather:
     # --------------------------------------------------------------- run
     def run(self):
         try:
-            with ThreadPoolExecutor(max_workers=4) as pool:
+            with ThreadPoolExecutor(max_workers=5) as pool:
                 futs = [pool.submit(self.search, self.domain),
                         pool.submit(self.research),
                         pool.submit(self.search, f"{self.title} headquarters city CEO founded year"),
-                        pool.submit(self.search, f"{self.title} funding raised employees headcount legal name")]
+                        pool.submit(self.search, f"{self.title} funding raised employees headcount legal name"),
+                        pool.submit(self.search, f"{self.title} CFO COO CTO leadership team")]
                 for f in futs:
                     f.result()
             if self.ctx.cancelled():
@@ -287,27 +288,42 @@ class Gather:
                 list(pool.map(self.extract, batches))
 
     # --------------------------------------------------------------- decide
-    def decide(self) -> dict[str, dict]:
+    def decide(self) -> dict:
+        """Raw build result: per-field candidates, executive candidates and every gathered page with its true_from."""
         with self.lock:
             pages = {u: dict(p) for u, p in self.pages.items()}
             claim_urls = {c["url"] for c in self.claims_all}
         retrieved = self.ctx.build_time
-        cands: dict[str, list[dict]] = {f: [] for f in FIELDS}
+        six: dict[str, list[dict]] = {f: [] for f in FIELDS}
+        execs: list[dict] = []
+        out_pages: dict[str, dict] = {}
         for url in sorted(pages):
             p = pages[url]
-            if not (p.get("searched") or url in claim_urls):
-                continue
             hdr = p["header"]
+            tf = page_true_from(hdr)
             kind = page_kind(hdr, url, self.domain)
             pub = published_out(hdr.get("Published"))
-            seen = set()
-            for sent, f, v in support.supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
-                if (f, v) in seen:
-                    continue
-                seen.add((f, v))
-                cands[f].append({"value": v, "url": url, "excerpt": sent, "provider": "nimble", "kind": kind,
-                                 "published_at": pub, "retrieved_at": retrieved})
-        return {f: build_field(cands[f]) for f in FIELDS}
+            pcands: list[dict] = []
+            if p.get("searched") or url in claim_urls:
+                base = {"provider": "nimble", "kind": kind, "published_at": pub, "retrieved_at": retrieved,
+                        "true_from": tf}
+                seen = set()
+                for sent, f, v in support.supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
+                    if (f, v) in seen:
+                        continue
+                    seen.add((f, v))
+                    c = {**base, "field": f, "value": v, "url": url, "excerpt": sent}
+                    six[f].append(c)
+                    pcands.append(c)
+                for sent, t, v in support.title_supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
+                    if (t, v) in seen:
+                        continue
+                    seen.add((t, v))
+                    c = {**base, "field": "executives", "title": t, "value": v, "url": url, "excerpt": sent}
+                    execs.append(c)
+                    pcands.append(c)
+            out_pages[url] = {"true_from": tf, "cands": pcands}
+        return {"six": six, "execs": execs, "pages": out_pages}
 
 
 def run_build(ctx) -> None:
@@ -318,7 +334,7 @@ def run_build(ctx) -> None:
         t.start()
         t.join(max(0.0, HARD_END + WATCHDOG_SLACK - (time.monotonic() - g.t0)))
         g.closed = True
-        fields = g.decide() if g.ok > 0 else None
-        ctx.finish(g.ok > 0, fields)
+        result = g.decide() if g.ok > 0 else None
+        ctx.finish(g.ok > 0, result)
     except BaseException:  # noqa: BLE001
         ctx.finish(g.ok > 0, None)

@@ -17,7 +17,12 @@ PHRASES = {
     "founded_year": ["founded", "founding", "established", "incorporated"],
     "headcount_range": ["employs", "employees", "staff", "people", "headcount", "workforce"],
     "funding_total": ["raised", "funding", "invested", "investment"],
+    # stage 3 executives: same name format as ceo, own title phrases
+    "cfo": ["chief financial officer", "CFO"],
+    "coo": ["chief operating officer", "COO"],
+    "cto": ["chief technology officer", "CTO"],
 }
+TITLES = ["cfo", "coo", "cto"]
 NEGATING = ["in talks to", "plans to", "planning to", "wants to", "expects to", "hopes to", "aims to", "seeking",
             "could", "would", "might", "reportedly", "rumoured", "former", "formerly", "will become", "not"]
 SUFFIXES = ["Inc.", "Corp.", "LLC", "LLP", "L.P.", "Ltd", "Limited", "Pty Ltd", "plc", "PLC", "GmbH", "AG", "KG",
@@ -250,10 +255,10 @@ def _values_hq_city(s: str) -> list[str]:
     return vals
 
 
-def _values_ceo(s: str, domain: str) -> list[str]:
+def _values_ceo(s: str, domain: str, title: str = "ceo") -> list[str]:
     chars = list(s)
     spans = list(find_all(s, company_name(domain)))
-    for ph in PHRASES["ceo"]:
+    for ph in PHRASES[title]:
         spans += find_all(s, ph)
     for a, b in spans:
         for i in range(a, b):
@@ -302,8 +307,8 @@ def values_for(sentence: str, domain: str, field: str) -> list:
         return _values_legal_name(sentence, domain)
     if field == "hq_city":
         return _values_hq_city(sentence)
-    if field == "ceo":
-        return _values_ceo(sentence, domain)
+    if field in ("ceo", "cfo", "coo", "cto"):
+        return _values_ceo(sentence, domain, field)
     if field == "founded_year":
         return _values_year(sentence)
     if field == "headcount_range":
@@ -343,4 +348,19 @@ def supports_in_prose(prose: str, domain: str, complete_tail: bool = True) -> li
             v = supported_value(c, domain, f)
             if v is not None:
                 out.append((c, f, v))
+    return out
+
+
+def title_supports_in_prose(prose: str, domain: str, complete_tail: bool = True) -> list[tuple[str, str, str]]:
+    """(sentence, title, name) for the stage-3 executive titles."""
+    sents = split_sentences(prose)
+    if not complete_tail and sents:
+        sents = sents[:-1]
+    out = []
+    for sent in sents:
+        c = collapse(sent)
+        for t in TITLES:
+            v = supported_value(c, domain, t)
+            if v is not None:
+                out.append((c, t, v))
     return out

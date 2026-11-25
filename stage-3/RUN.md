@@ -27,3 +27,11 @@ Appendix A alone (`app/support.py`); Facts headers are never used.
 - Each field carries `candidates[]`; status is `known`, `unknown` or `contested` (see `app/select.py`).
 - Tests: `pip install pytest httpx playwright && playwright install chromium`, run the mock web, then
   `MOCK_URL=http://localhost:8090 pytest tests` (UI tests start their own service on `UI_PORT`, default 8099).
+
+## Stage 3 additions
+- Durable state: SQLite (WAL, synchronous=FULL) under `DOSSIER_DATA_DIR` (default `/app/data`, in the container's writable
+  layer). Every change is committed before its response; the service survives `docker kill` + `docker start`
+  (a build killed mid-run reverts to the last completed build). Start with a fresh container for a clean slate.
+- New endpoints: `GET /dossiers/{d}?as_of=`, `/dossiers/{d}/values?true_at=&as_of=`, `/dossiers/{d}/history`,
+  `/changes?since=&limit=`; fields gain `true_from`/`learned_at`; 7th field `executives` (cfo, coo, cto).
+- Upgrade: stage-1 and stage-2 exports import (stage-2 exports keep no per-build records: one synthetic ready build, R33).
