@@ -27,7 +27,8 @@ HARD_END = 270.0       # every build ends (ready/failed) by here
 NO_NEW_CALLS = 200.0   # no new provider call is started after this many seconds
 MIN_WAIT = 30.0        # a call is never abandoned before it has waited this long
 WATCHDOG_SLACK = 15.0  # watchdog fires this long after HARD_END
-RETRY_PAUSE = 1.1
+RETRY_PAUSE = 1.1       # after a 429 (R17: >= 1.1 s; the wait is outside the 10 s bound)
+ERROR_PAUSE = 0.3       # after a 5xx (R45: short backoff, up to 3 retries)
 ATTEMPTS = 4
 BATCH = 5
 MAX_CITES = 3
@@ -89,6 +90,10 @@ class Budget:
         self.ctx.charge(units)
 
 
+def _pause(status) -> float:
+    return RETRY_PAUSE if status == 429 else ERROR_PAUSE
+
+
 def _refused(exc: BaseException) -> bool:
     """True when the provider answered with an error status (call costs nothing)."""
     return getattr(exc, "status_code", None) is not None
@@ -109,6 +114,7 @@ class Gather:
         self.budget = Budget(ctx)
         self.router = None
         self.ok = 0  # successful provider calls
+        self.attempted = 0  # calls actually issued
         self.lock = threading.Lock()
         self.pages: dict[str, dict[str, Any]] = {}  # url -> {prose, complete, header, full}
         self.search_urls: list[str] = []
@@ -139,13 +145,15 @@ class Gather:
             timeout = self._wait(base)
             if timeout is None or not self.budget.reserve(units):
                 return None
+            with self.lock:
+                self.attempted += 1
             try:
                 res = fn(timeout)
             except BaseException as exc:  # noqa: BLE001
                 if _refused(exc):
                     self.budget.refund(units)
                     if attempt + 1 < ATTEMPTS and not self.ctx.cancelled():
-                        time.sleep(RETRY_PAUSE)
+                        time.sleep(_pause(getattr(exc, "status_code", None)))
                         continue
                     return None
                 if not self.closed:
@@ -197,13 +205,15 @@ class Gather:
             units = EXTRACT_COST * len(pending)
             if timeout is None or not self.budget.reserve(units):
                 return
+            with self.lock:
+                self.attempted += 1
             try:
                 r = self._router().extract(pending, provider="nimble", timeout=timeout)
             except BaseException as exc:  # noqa: BLE001
                 if _refused(exc):  # whole call refused: free
                     self.budget.refund(units)
                     if attempt + 1 < ATTEMPTS and not self.ctx.cancelled():
-                        time.sleep(RETRY_PAUSE)
+                        time.sleep(_pause(getattr(exc, "status_code", None)))
                         continue
                     return
                 if not self.closed:
@@ -225,7 +235,8 @@ class Gather:
                                          "searched": prev.get("searched", False)}
             pending = refused
             if pending and attempt + 1 < ATTEMPTS:
-                time.sleep(RETRY_PAUSE)
+                time.sleep(max(_pause(getattr(f, "status_code", None) or (429 if f.kind == "rate_limit" else 500))
+                               for f in r.failures if f.url in pending))
 
     def research(self):
         schema = {"type": "object", "properties": {
@@ -388,7 +399,10 @@ def run_build(ctx) -> None:
         t.start()
         t.join(max(0.0, HARD_END + WATCHDOG_SLACK - (time.monotonic() - g.t0)))
         g.closed = True
-        result = g.decide() if g.ok > 0 else None
-        ctx.finish(g.ok > 0, result)
+        # R04/R44: failed only when calls were attempted and none succeeded; a build the budget stopped before any
+        # error ends ready (with whatever it obtained)
+        ready = g.ok > 0 or g.attempted == 0
+        result = g.decide() if ready else None
+        ctx.finish(ready, result)
     except BaseException:  # noqa: BLE001
-        ctx.finish(g.ok > 0, None)
+        ctx.finish(False, None)
