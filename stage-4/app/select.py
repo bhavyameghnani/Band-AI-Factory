@@ -8,7 +8,8 @@ from urllib.parse import urlparse
 KINDS = ("own", "filing", "news", "aggregator")
 AUTHORITY = {"own": 0, "filing": 0, "news": 1, "aggregator": 2}
 CAND_KEYS = ("value", "url", "excerpt", "provider", "kind", "published_at", "retrieved_at", "true_from",
-             "learned_at", "selected")
+             "learned_at", "origin", "selected")
+CORR_DEFAULT = {"origins": [], "corroborated": False, "corroborated_since": None}
 PROVIDER_ORDER = {"nimble": 0, "tavily": 1, "kernel": 2, "browserbase": 3}
 _RFC3339 = re.compile(r"^\d{4}-\d\d-\d\d[Tt]\d\d:\d\d:\d\d(\.\d+)?([Zz]|[+-]\d\d:\d\d)$")
 
@@ -26,10 +27,9 @@ def host_domain(url: str) -> str:
 
 
 def page_kind(header: dict, url: str, domain: str) -> str:
-    v = (header.get("Kind") or "").strip()
-    if v in KINDS:
-        return v
-    return "own" if host_domain(url) == domain else "aggregator"
+    """Stage 4 (M4-03/R36): own only when the page's registrant is the company domain (see lineage.py)."""
+    from .lineage import page_kind as _kind
+    return _kind(header, url, domain)
 
 
 def parse_published(v) -> datetime | None:
@@ -65,7 +65,7 @@ def build_field(cands: list[dict]) -> dict:
     """Candidates (any order) -> the API field object."""
     if not cands:
         return {"value": None, "status": "unknown", "citations": [], "candidates": [], "true_from": None,
-                "learned_at": None}
+                "learned_at": None, **CORR_DEFAULT}
     ordered = sorted((dict(c) for c in cands), key=rank_key)
     for i, c in enumerate(ordered):
         c["selected"] = i == 0
@@ -75,7 +75,7 @@ def build_field(cands: list[dict]) -> dict:
              for c in ordered if c["value"] == val]
     return {"value": val, "status": "contested" if len(distinct) > 1 else "known", "citations": cites,
             "candidates": [{k: c.get(k) for k in CAND_KEYS} for c in ordered],
-            "true_from": ordered[0].get("true_from"), "learned_at": None}
+            "true_from": ordered[0].get("true_from"), "learned_at": None, **CORR_DEFAULT}
 
 
 def from_stage1_field(f: dict, researched_at, domain: str, field: str) -> dict:
@@ -141,11 +141,11 @@ def build_exec(cands: list[dict]) -> dict:
                   for c in lst if c["value"] == lst[0]["value"]]
     if not members:
         return {"value": None, "status": "unknown", "citations": [], "candidates": [], "true_from": None,
-                "learned_at": None}
+                "learned_at": None, **CORR_DEFAULT}
     tf = None if any(x is None for x in tfs) else max(tfs)
     return {"value": members, "status": "contested" if contested else "known", "citations": cites,
             "candidates": [{**{k: c.get(k) for k in CAND_KEYS}, "title": c["title"]} for c in ordered],
-            "true_from": tf, "learned_at": None}
+            "true_from": tf, "learned_at": None, **CORR_DEFAULT}
 
 
 def member_true_from(field: dict) -> dict:

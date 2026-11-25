@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from . import support
+from .lineage import canonical_chain_urls, origin_of
 from .select import host_domain, page_kind, page_true_from, published_out
 from .support import FIELDS, collapse, company_name
 
@@ -21,6 +22,7 @@ RESEARCH_COST = 25
 SEARCH_TIMEOUT = 45.0
 EXTRACT_TIMEOUT = 60.0
 RESEARCH_TIMEOUT = 150.0
+MAX_HOPS = 3
 HARD_END = 270.0       # every build ends (ready/failed) by here
 NO_NEW_CALLS = 200.0   # no new provider call is started after this many seconds
 MIN_WAIT = 30.0        # a call is never abandoned before it has waited this long
@@ -256,6 +258,7 @@ class Gather:
             if self.ctx.cancelled():
                 return
             self._extraction()
+            self._fetch_originals()
         finally:
             if self.router is not None:
                 try:
@@ -287,6 +290,46 @@ class Gather:
             with ThreadPoolExecutor(max_workers=len(batches)) as pool:
                 list(pool.map(self.extract, batches))
 
+    # --------------------------------------------------------------- origins (stage 4)
+    def get_header(self, url: str):
+        with self.lock:
+            p = self.pages.get(url)
+            return dict(p["header"]) if p and p["full"] else None
+
+    def _candidate_urls(self) -> list[str]:
+        """Evidence pages that yield at least one candidate (originals are fetched only for these, R39)."""
+        with self.lock:
+            pages = {u: dict(p) for u, p in self.pages.items()}
+            claim_urls = {c["url"] for c in self.claims_all}
+        out = []
+        for u in sorted(pages):
+            p = pages[u]
+            if not (p.get("searched") or u in claim_urls):
+                continue
+            if support.supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]) or \
+                    support.title_supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
+                out.append(u)
+        return out
+
+    def _fetch_originals(self):
+        """Fetch the pages a Canonical chain points at (<=3 hops per page), deduped, 1 unit each; unavailable
+        pages are not retried (their host stands in for the origin)."""
+        tried: set[str] = set()
+        cand = self._candidate_urls()
+        for _ in range(MAX_HOPS):
+            need: list[str] = []
+            for u in cand:
+                hdr = self.get_header(u) or {}
+                for c in canonical_chain_urls(u, hdr, self.get_header):
+                    if self.get_header(c) is None and c not in tried and c not in need:
+                        need.append(c)
+            if not need or self.ctx.cancelled():
+                return
+            tried.update(need)
+            batches = [need[i:i + BATCH] for i in range(0, len(need), BATCH)]
+            with ThreadPoolExecutor(max_workers=len(batches)) as pool:
+                list(pool.map(self.extract, batches))
+
     # --------------------------------------------------------------- decide
     def decide(self) -> dict:
         """Raw build result: per-field candidates, executive candidates and every gathered page with its true_from."""
@@ -306,7 +349,8 @@ class Gather:
             pcands: list[dict] = []
             if p.get("searched") or url in claim_urls:
                 base = {"provider": "nimble", "kind": kind, "published_at": pub, "retrieved_at": retrieved,
-                        "true_from": tf}
+                        "true_from": tf,
+                        "origin": origin_of(url, hdr, self.domain, self.get_header)}
                 seen = set()
                 for sent, f, v in support.supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
                     if (f, v) in seen:

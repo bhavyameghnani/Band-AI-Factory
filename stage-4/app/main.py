@@ -15,7 +15,8 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from . import engine
 from . import db as dbm
-from .history import FIELD7, assemble, blank_field7, new_dossier_extras
+from .history import FIELD7, assemble, blank_field7, new_dossier_extras, upgrade_corroboration
+from .lineage import url_host
 from .select import page_true_from, TITLES, build_exec, build_field, from_stage1_field, holding_candidates, valid_date
 from .support import FIELDS
 
@@ -488,6 +489,7 @@ def parse_state(st) -> dict:
                            seen=dict(d["seen"]))
             else:
                 rec.update(upgrade_history(rec))
+            upgrade_corroboration(rec, url_host)
             dossiers[dom] = rec
         idem = {}
         for r in st["idempotency"]:
