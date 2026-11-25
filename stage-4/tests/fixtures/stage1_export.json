@@ -1,0 +1,207 @@
+{
+ "token": "mzZTBMB_zEfpRuG6J9kU0YORUFUBXj5JH65OfceGYnw",
+ "export": {
+  "track": "dossier",
+  "format_version": 1,
+  "state": {
+   "users": [
+    {
+     "id": "u_ada",
+     "email": "ada@example.com",
+     "display_name": "Ada",
+     "salt": "38c592434650ea8838cd8f1fa15a33e2",
+     "hash": "06913f8aeb6835ce719c62384146f0fedf638f4b49da2b67cd2240776e5b949a636a031b5266631703001a26968b51efca20f0bbc8880bb03097cd96a4b12f37"
+    }
+   ],
+   "tokens": {
+    "mzZTBMB_zEfpRuG6J9kU0YORUFUBXj5JH65OfceGYnw": "u_ada"
+   },
+   "dossiers": [
+    {
+     "id": "d_1",
+     "domain": "halvorsen-robotics.test",
+     "state": "ready",
+     "researched_at": "2026-03-01T09:00:00+00:00",
+     "spent": 36,
+     "fields": {
+      "legal_name": {
+       "value": "Halvorsen Robotics AS",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+         "provider": "nimble"
+        },
+        {
+         "url": "https://companies-register.test/entity/84134936/officers",
+         "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "hq_city": {
+       "value": "Utrecht",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://startupindex.test/companies/halvorsen-robotics",
+         "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "ceo": {
+       "value": "Priya Dalton",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://halvorsen-robotics.test/leadership",
+         "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "founded_year": {
+       "value": 2019,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companies-register.test/entity/84134936",
+         "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "headcount_range": {
+       "value": "1001-5000",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://startupindex.test/companies/halvorsen-robotics",
+         "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "funding_total": {
+       "value": 75000000,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+         "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+         "provider": "nimble"
+        }
+       ]
+      }
+     },
+     "last_state": "ready"
+    },
+    {
+     "id": "d_2",
+     "domain": "pemberton-analytics.test",
+     "state": "ready",
+     "researched_at": "2026-03-01T09:00:00+00:00",
+     "spent": 35,
+     "fields": {
+      "legal_name": {
+       "value": "Pemberton Analytics LLC",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "hq_city": {
+       "value": "Galway",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "ceo": {
+       "value": "Nadia Varga",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/leadership",
+         "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "founded_year": {
+       "value": 2011,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Year established for Pemberton Analytics is 2011.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "headcount_range": {
+       "value": "501-1000",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Pemberton Analytics has 669 employees on record.",
+         "provider": "nimble"
+        }
+       ]
+      },
+      "funding_total": {
+       "value": 83000000,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+         "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+         "provider": "nimble"
+        }
+       ]
+      }
+     },
+     "last_state": "ready"
+    }
+   ],
+   "idempotency": [
+    {
+     "user": "u_ada",
+     "method": "POST",
+     "path": "/dossiers",
+     "key": "k0",
+     "fp": "{\"domain\":\"halvorsen-robotics.test\"}",
+     "body": {
+      "dossier_id": "d_1",
+      "domain": "halvorsen-robotics.test",
+      "state": "building"
+     }
+    },
+    {
+     "user": "u_ada",
+     "method": "POST",
+     "path": "/dossiers",
+     "key": "k1",
+     "fp": "{\"domain\":\"pemberton-analytics.test\"}",
+     "body": {
+      "dossier_id": "d_2",
+      "domain": "pemberton-analytics.test",
+      "state": "building"
+     }
+    }
+   ],
+   "next_dossier": 3
+  }
+ }
+}

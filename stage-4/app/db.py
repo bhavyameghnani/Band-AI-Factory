@@ -1,0 +1,56 @@
+"""Durable state (stage 3, R34): SQLite WAL with synchronous=FULL on the container filesystem.
+
+Every mutation is written (and committed) before the HTTP response is produced. Reads are served from memory."""
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+
+TRANSIENT = ("build_time", "spent_before")
+
+
+class DB:
+    def __init__(self, path: str):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        self.con = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
+        self.con.execute("PRAGMA journal_mode=WAL")
+        self.con.execute("PRAGMA synchronous=FULL")
+        for t in ("users", "tokens", "dossiers", "idem", "changes", "meta"):
+            self.con.execute(f"CREATE TABLE IF NOT EXISTS {t} (k TEXT PRIMARY KEY, v TEXT NOT NULL)")
+
+    # --- primitive
+    def put(self, table: str, key: str, value) -> None:
+        self.con.execute(f"INSERT OR REPLACE INTO {table} (k, v) VALUES (?, ?)", (key, json.dumps(value)))
+
+    def tx(self):
+        return _Tx(self.con)
+
+    def load(self) -> dict:
+        out = {}
+        for t in ("users", "tokens", "dossiers", "idem", "changes", "meta"):
+            out[t] = {k: json.loads(v) for k, v in self.con.execute(f"SELECT k, v FROM {t}")}
+        return out
+
+    def wipe(self) -> None:
+        for t in ("users", "tokens", "dossiers", "idem", "changes", "meta"):
+            self.con.execute(f"DELETE FROM {t}")
+
+
+class _Tx:
+    def __init__(self, con):
+        self.con = con
+
+    def __enter__(self):
+        self.con.execute("BEGIN IMMEDIATE")
+        return self
+
+    def __exit__(self, et, ev, tb):
+        self.con.execute("ROLLBACK" if et else "COMMIT")
+        return False
+
+
+def dossier_blob(d: dict) -> dict:
+    b = {k: v for k, v in d.items() if k not in TRANSIENT}
+    b["state"] = d["last_state"] or "failed" if d["state"] == "building" else d["state"]
+    return b
