@@ -15,9 +15,9 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from . import engine
 from . import db as dbm
-from .history import FIELD7, assemble, blank_field7, new_dossier_extras, upgrade_corroboration
+from .history import FIELD8, assemble, blank_field7, new_dossier_extras, upgrade_corroboration
 from .lineage import url_host
-from .select import page_true_from, TITLES, build_exec, build_field, from_stage1_field, holding_candidates, valid_date
+from .select import page_true_from, TITLES, build_exec, build_field, build_investors, from_stage1_field, holding_candidates, valid_date
 from .support import FIELDS
 
 # An empty base URL counts as "set" for the SDK and breaks every call: never pass it empty.
@@ -386,7 +386,7 @@ async def export_state():
                              "body": copy.deepcopy(v["body"])} for k, v in store.idem.items()],
             "next_dossier": store.next_dossier,
             "changes": copy.deepcopy(store.changes), "next_seq": store.next_seq,
-            "schema": 3,
+            "schema": 4,
         }
         return {"track": "dossier", "format_version": 1, "state": json.loads(json.dumps(state))}
 
@@ -399,12 +399,12 @@ def upgrade_history(rec: dict) -> dict:
     """Stage-1/2 export: one synthetic ready build at researched_at, initial history entries, learned_at = that time.
     Nothing is invented: candidates/pages come only from the stored candidates and citations."""
     t = rec["researched_at"]
-    hist = {f: [] for f in FIELD7}
+    hist = {f: [] for f in FIELD8}
     out = {"builds": [], "history": hist, "seen": {}}
     if t is None:
         return out
     pages: dict = {}
-    for f in FIELD7:
+    for f in FIELD8:
         fo = rec["fields"][f]
         fo["learned_at"] = t if fo["value"] is not None else None
         for c in fo["candidates"]:
@@ -442,13 +442,13 @@ def parse_state(st) -> dict:
         for d in st["dossiers"]:
             if d["state"] not in ("ready", "failed") or not isinstance(d["id"], str) or len(d["id"]) > 64:
                 raise _bad_state()
-            if not isinstance(d["spent"], int) or set(d["fields"]) not in (set(FIELDS), set(FIELD7)):
+            if not isinstance(d["spent"], int) or set(d["fields"]) not in (set(FIELDS), set(FIELDS) | {"executives"}, set(FIELD8)):
                 raise _bad_state()
             if d["researched_at"] is not None:
                 parse_rfc3339(d["researched_at"])
             dom = normalise_domain(d["domain"])
             fields = {}
-            for f in FIELD7:
+            for f in FIELD8:
                 fv = d["fields"].get(f)
                 if fv is None:  # executives absent in a stage-1/2 export
                     fields[f] = blank_field7()[f]
@@ -483,10 +483,14 @@ def parse_state(st) -> dict:
                     if b["outcome"] not in ("ready", "failed") or not isinstance(b["spend"], int):
                         raise _bad_state()
                     parse_rfc3339(b["time"])
-                if set(d["history"]) != set(FIELD7):
+                if set(d["history"]) not in (set(FIELD8), set(FIELD8) - {"investors"}):
                     raise _bad_state()
                 rec.update(builds=copy.deepcopy(d["builds"]), history=copy.deepcopy(d["history"]),
                            seen=dict(d["seen"]))
+                rec["history"].setdefault("investors", [])  # M4-62: no investors history in older exports
+                for b in rec["builds"]:
+                    if b["outcome"] == "ready":
+                        b["fields"].setdefault("investors", blank_field7()["investors"])
             else:
                 rec.update(upgrade_history(rec))
             upgrade_corroboration(rec, url_host)
@@ -759,9 +763,11 @@ async def dossier_values(domain: str, request: Request):
                 versions.setdefault(url, []).append((pg["true_from"], pg["cands"]))
         held = holding_candidates(versions, true_at)
     fields = {}
-    for f in FIELD7:
+    for f in FIELD8:
         if f == "executives":
             fo = build_exec([c for c in held if c["field"] == "executives"])
+        elif f == "investors":
+            fo = build_investors([c for c in held if c["field"] == "investors"])
         else:
             fo = build_field([c for c in held if c["field"] == f])
         fields[f] = {"value": fo["value"], "true_from": fo["true_from"], "citations": fo["citations"]}
@@ -776,7 +782,7 @@ async def dossier_history(domain: str, request: Request):
         d = store.dossiers.get(dom)
         if d is None:
             raise ApiError(404, "not_found", "no such dossier")
-        return {"domain": dom, "fields": {f: copy.deepcopy(d["history"][f]) for f in FIELD7}}
+        return {"domain": dom, "fields": {f: copy.deepcopy(d["history"][f]) for f in FIELD8}}
 
 
 @app.get("/changes")

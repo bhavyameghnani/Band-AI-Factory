@@ -165,7 +165,7 @@ def test_build_idempotency_and_costs(c):
     c.get(f"/dossiers/{D}", headers=h)
     c.get("/dossiers", headers=h)
     assert len(mock("/_mock/log")["calls"]) == n
-    assert list(d["fields"]) == ["legal_name", "hq_city", "ceo", "founded_year", "headcount_range", "funding_total", "executives"]
+    assert list(d["fields"]) == ["legal_name", "hq_city", "ceo", "founded_year", "headcount_range", "funding_total", "executives", "investors"]
     for f in d["fields"].values():
         assert (f["status"] in ("known", "contested")) == (f["value"] is not None) == bool(f["citations"])
     # other user sees the same dossier and may reuse the key string independently
@@ -311,7 +311,7 @@ def test_candidates_shape_and_selection(c):
     d = wait_ready(c, h)
     retrieved = d["researched_at"]
     for name, f in d["fields"].items():
-        if name == "executives":
+        if name in ("executives", "investors"):
             continue  # separate tests
         cands = f["candidates"]
         if not cands:
@@ -371,7 +371,7 @@ def test_upgrade_from_stage1_export(c):
     d = c.get(f"/dossiers/{D}", headers=h).json()
     old = [x for x in fx["export"]["state"]["dossiers"] if x["domain"] == D][0]
     for name, f in d["fields"].items():
-        if name == "executives":
+        if name in ("executives", "investors"):
             assert f["value"] is None and f["candidates"] == []
             continue
         o = old["fields"][name]

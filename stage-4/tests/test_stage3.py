@@ -27,7 +27,7 @@ except Exception:
 FX = {"now": "2026-03-01T09:00:00+00:00", "users": [
     {"id": "u_ada", "email": "ada@example.com", "password": "correct horse", "display_name": "Ada"}]}
 D = "halvorsen-robotics.test"
-SEVEN = ["legal_name", "hq_city", "ceo", "founded_year", "headcount_range", "funding_total", "executives"]
+SEVEN = ["legal_name", "hq_city", "ceo", "founded_year", "headcount_range", "funding_total", "executives", "investors"]
 FIX = os.path.join(os.path.dirname(__file__), "fixtures")
 
 

@@ -364,3 +364,51 @@ def title_supports_in_prose(prose: str, domain: str, complete_tail: bool = True)
             if v is not None:
                 out.append((c, t, v))
     return out
+
+
+INV_PHRASES = ["investor", "investors", "led by", "backed by", "participated"]
+INV_SUFFIX = {"Ventures", "Capital", "Partners", "Fund", "Investments", "Holdings", "Equity"}
+
+
+def investor_names(sentence: str, domain: str) -> list[str]:
+    """Stage 4 (M4-20): investor names a single sentence supports (empty when the rules do not hold)."""
+    s = collapse(sentence)
+    if not s or len(s) > 500 or not is_single_sentence(s):
+        return []
+    if not (has(s, domain) or has(s, company_name(domain))):
+        return []
+    if not any(has(s, p) for p in INV_PHRASES) or any(has(s, p) for p in NEGATING):
+        return []
+    chars = list(s)
+    spans = list(find_all(s, company_name(domain)))
+    for ph in INV_PHRASES:
+        spans += find_all(s, ph)
+    for a, b in spans:
+        for i in range(a, b):
+            chars[i] = "\x00"
+    t = "".join(chars)
+    starts = set()
+    if amounts(s):
+        for ph in ("led by", "backed by"):
+            for _, en in find_all(s, ph):
+                if s.startswith(" ", en):
+                    starts.add(en + 1)
+    names: list[str] = []
+    for a, b in _cap_runs(t, " "):
+        words = t[a:b].split(" ")
+        if (len(words) >= 2 and words[-1] in INV_SUFFIX) or a in starts:
+            if t[a:b] not in names:
+                names.append(t[a:b])
+    return names
+
+
+def investor_supports_in_prose(prose: str, domain: str, complete_tail: bool = True) -> list[tuple[str, str]]:
+    sents = split_sentences(prose)
+    if not complete_tail and sents:
+        sents = sents[:-1]
+    out = []
+    for sent in sents:
+        c = collapse(sent)
+        for n in investor_names(c, domain):
+            out.append((c, n))
+    return out

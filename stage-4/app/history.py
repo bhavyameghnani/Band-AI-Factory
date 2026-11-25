@@ -4,14 +4,19 @@ from __future__ import annotations
 import copy
 import json
 
-from .select import build_exec, build_field, classify_change
+from .select import build_exec, build_field, build_investors, classify_change
 from .support import FIELDS
 
-FIELD7 = FIELDS + ["executives"]
+FIELD8 = FIELDS + ["executives", "investors"]
+FIELD7 = FIELD8  # historical name: every field of a dossier (stage 4: eight)
+
+
+def _blank(f: str) -> dict:
+    return build_exec([]) if f == "executives" else build_investors([]) if f == "investors" else build_field([])
 
 
 def blank_field7() -> dict:
-    return {f: (build_exec([]) if f == "executives" else build_field([])) for f in FIELD7}
+    return {f: _blank(f) for f in FIELD8}
 
 
 def new_dossier_extras() -> dict:
@@ -90,10 +95,11 @@ def assemble(d: dict, t: str, result: dict):
     for f in FIELDS:
         fields[f] = build_field([stamp(c) for c in result["six"][f]])
     fields["executives"] = build_exec([stamp(c) for c in result["execs"]])
+    fields["investors"] = build_investors([stamp(c) for c in result["invs"]])
     first_ready = not any(b["outcome"] == "ready" for b in d["builds"])
     feed = []
     for f in FIELD7:
-        new, old = fields[f], d["fields"].get(f) or (build_exec([]) if f == "executives" else build_field([]))
+        new, old = fields[f], d["fields"].get(f) or _blank(f)
         typ = None
         if first_ready:
             if new["value"] is not None:

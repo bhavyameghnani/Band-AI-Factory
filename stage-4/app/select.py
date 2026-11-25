@@ -154,8 +154,20 @@ def member_true_from(field: dict) -> dict:
 
 
 def classify_change(name: str, before: dict | None, after: dict) -> str | None:
-    """None when equal, else 'change' | 'correction' (M3-20 / M3-17). before/after are field objects."""
+    """None when equal, else 'change' | 'correction' (M3-20 / M3-17 / M4-25). before/after are field objects."""
     bv, av = (before or {}).get("value"), after.get("value")
+    if name == "investors":
+        bn, an = set(bv or []), set(av or [])
+        if bn == an:
+            return None
+        if bn - an:
+            return "change"  # R41: a removal never counts as a correction
+        btf = (before or {}).get("true_from")
+        for n in an - bn:
+            ntf = _inv_member_tf(after, n)
+            if not (ntf and btf and ntf <= btf):
+                return "change"
+        return "correction"
     if name == "executives":
         bm = {m["title"]: m["name"] for m in (bv or [])}
         am = {m["title"]: m["name"] for m in (av or [])}
@@ -192,3 +204,37 @@ def holding_candidates(versions_by_url: dict[str, list[tuple]], date: str) -> li
             if v["from"] <= date and (v["to"] is None or date < v["to"]):
                 out.extend(v["cands"])
     return out
+
+
+def build_investors(cands: list[dict]) -> dict:
+    """Investors field (M4-22/23): members = names with an own/filing candidate or >=2 distinct origins."""
+    blank = {"value": None, "status": "unknown", "citations": [], "candidates": [], "true_from": None,
+             "learned_at": None, **CORR_DEFAULT}
+    if not cands:
+        return blank
+    ordered = sorted((dict(c) for c in cands), key=rank_key)
+    names = sorted({c["value"] for c in ordered})
+    members = []
+    for n in names:
+        mine = [c for c in ordered if c["value"] == n]
+        if any(c.get("kind") in ("own", "filing") for c in mine) or len({c.get("origin") for c in mine}) >= 2:
+            members.append(n)
+    for c in ordered:
+        c["selected"] = c["value"] in members
+    out_c = [{k: c.get(k) for k in CAND_KEYS} for c in ordered]
+    if not members:
+        return {**blank, "candidates": out_c}
+    cites, tfs = [], []
+    for n in members:
+        mine = [c for c in ordered if c["value"] == n]
+        cites += [{"url": c["url"], "excerpt": c["excerpt"], "provider": c["provider"]} for c in mine]
+        dated = [c["true_from"] for c in mine if c.get("true_from")]
+        tfs.append(min(dated) if dated else None)
+    tf = None if any(x is None for x in tfs) else max(tfs)
+    return {"value": members, "status": "known", "citations": cites, "candidates": out_c, "true_from": tf,
+            "learned_at": None, **CORR_DEFAULT}
+
+
+def _inv_member_tf(fo: dict, name: str):
+    dated = [c.get("true_from") for c in fo.get("candidates", []) if c["value"] == name and c.get("true_from")]
+    return min(dated) if dated else None

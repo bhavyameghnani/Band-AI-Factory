@@ -307,7 +307,8 @@ class Gather:
             if not (p.get("searched") or u in claim_urls):
                 continue
             if support.supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]) or \
-                    support.title_supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
+                    support.title_supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]) or \
+                    support.investor_supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
                 out.append(u)
         return out
 
@@ -339,6 +340,7 @@ class Gather:
         retrieved = self.ctx.build_time
         six: dict[str, list[dict]] = {f: [] for f in FIELDS}
         execs: list[dict] = []
+        invs: list[dict] = []
         out_pages: dict[str, dict] = {}
         for url in sorted(pages):
             p = pages[url]
@@ -366,8 +368,16 @@ class Gather:
                     c = {**base, "field": "executives", "title": t, "value": v, "url": url, "excerpt": sent}
                     execs.append(c)
                     pcands.append(c)
+                iseen = set()
+                for sent, n in support.investor_supports_in_prose(p["prose"], self.domain, complete_tail=p["complete"]):
+                    if n in iseen:
+                        continue
+                    iseen.add(n)
+                    c = {**base, "field": "investors", "value": n, "url": url, "excerpt": sent}
+                    invs.append(c)
+                    pcands.append(c)
             out_pages[url] = {"true_from": tf, "cands": pcands}
-        return {"six": six, "execs": execs, "pages": out_pages}
+        return {"six": six, "execs": execs, "invs": invs, "pages": out_pages}
 
 
 def run_build(ctx) -> None:
