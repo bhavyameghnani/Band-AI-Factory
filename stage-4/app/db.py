@@ -16,7 +16,7 @@ class DB:
         self.con = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
         self.con.execute("PRAGMA journal_mode=WAL")
         self.con.execute("PRAGMA synchronous=FULL")
-        for t in ("users", "tokens", "dossiers", "idem", "changes", "meta"):
+        for t in ("users", "tokens", "dossiers", "idem", "changes", "batches", "meta"):
             self.con.execute(f"CREATE TABLE IF NOT EXISTS {t} (k TEXT PRIMARY KEY, v TEXT NOT NULL)")
 
     # --- primitive
@@ -28,12 +28,12 @@ class DB:
 
     def load(self) -> dict:
         out = {}
-        for t in ("users", "tokens", "dossiers", "idem", "changes", "meta"):
+        for t in ("users", "tokens", "dossiers", "idem", "changes", "batches", "meta"):
             out[t] = {k: json.loads(v) for k, v in self.con.execute(f"SELECT k, v FROM {t}")}
         return out
 
     def wipe(self) -> None:
-        for t in ("users", "tokens", "dossiers", "idem", "changes", "meta"):
+        for t in ("users", "tokens", "dossiers", "idem", "changes", "batches", "meta"):
             self.con.execute(f"DELETE FROM {t}")
 
 
@@ -54,3 +54,7 @@ def dossier_blob(d: dict) -> dict:
     b = {k: v for k, v in d.items() if k not in TRANSIENT}
     b["state"] = d["last_state"] or "failed" if d["state"] == "building" else d["state"]
     return b
+
+
+def batch_blob(b: dict) -> dict:
+    return {k: v for k, v in b.items() if k not in ("running", "reserved")}

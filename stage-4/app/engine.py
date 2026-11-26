@@ -75,8 +75,9 @@ class Budget:
         self.spent = 0
 
     def reserve(self, units: int) -> bool:
+        """Atomic admission: this build stays <= CAP and, in a batch, the batch stays <= its budget (R44)."""
         with self.lock:
-            if self.spent + units > CAP:
+            if self.spent + units > CAP or not self.ctx.batch_reserve(units):
                 return False
             self.spent += units
             return True
@@ -84,6 +85,7 @@ class Budget:
     def refund(self, units: int):
         with self.lock:
             self.spent -= units
+            self.ctx.batch_release(units)
 
     def settle(self, units: int):
         """units finally charged for a call: record against the dossier."""

@@ -114,7 +114,7 @@ class Store:
         self.gen = 0
         self.active = 0  # builds currently running or queued in the pool
         self.clock = None
-        self.pool = ThreadPoolExecutor(max_workers=8)
+        self.pool = ThreadPoolExecutor(max_workers=64)  # up to 50 batch builds run concurrently (M4-35)
         self.db = dbm.DB(os.path.join(os.environ.get("DOSSIER_DATA_DIR", "/app/data"), "state.db"))
         self.clear()
         self.load()
@@ -128,6 +128,8 @@ class Store:
         self.next_dossier = 1
         self.changes = []
         self.next_seq = 1
+        self.batches = {}
+        self.next_batch = 1
 
     def now(self) -> datetime:
         return self.clock if self.clock is not None else datetime.now(timezone.utc)
@@ -147,6 +149,10 @@ class Store:
             u, m, p, key = json.loads(k)
             self.idem[(u, m, p, key)] = v
         self.changes = [c for _, c in sorted(data["changes"].items(), key=lambda kv: int(kv[0]))]
+        for bid, b in data["batches"].items():
+            b["running"], b["reserved"] = [], 0
+            self.batches[bid] = b
+        self.next_batch = data["meta"].get("next_batch", 1)
         meta = data["meta"]
         self.next_dossier = meta.get("next_dossier", 1)
         self.next_seq = meta.get("next_seq", 1)
@@ -167,9 +173,11 @@ class Store:
                 self.db.put("idem", json.dumps(list(k)), v)
             for c in self.changes:
                 self.db.put("changes", str(c["seq"]), c)
+            for bid, b in self.batches.items():
+                self.db.put("batches", bid, dbm.batch_blob(b))
             self.save_meta()
 
-    def commit(self, users=(), tokens=(), dossiers=(), idem=(), changes=(), meta=False):
+    def commit(self, users=(), tokens=(), dossiers=(), idem=(), changes=(), meta=False, batches=()):
         """One durable transaction for a request's writes (under self.lock, before the 2xx response)."""
         with self.db.tx():
             for uid in users:
@@ -182,20 +190,23 @@ class Store:
                 self.db.put("idem", json.dumps(list(k)), self.idem[k])
             for c in changes:
                 self.db.put("changes", str(c["seq"]), c)
+            for b in batches:
+                self.db.put("batches", b["id"], dbm.batch_blob(b))
             if meta:
                 self.save_meta()
 
     def save_meta(self):
         self.db.put("meta", "next_dossier", self.next_dossier)
         self.db.put("meta", "next_seq", self.next_seq)
+        self.db.put("meta", "next_batch", self.next_batch)
         self.db.put("meta", "clock", self.clock.isoformat() if self.clock is not None else None)
 
     # -------- builds
-    def start_build(self, d: dict):
+    def start_build(self, d: dict, batch: dict | None = None):
         d["state"] = "building"
         d["spent_before"] = d["spent"]
         d["build_time"] = self.now().isoformat()
-        ctx = BuildCtx(self, d, self.gen)
+        ctx = BuildCtx(self, d, self.gen, batch)
         with self.lock:
             self.active += 1
         self.pool.submit(self._run, ctx)
@@ -211,8 +222,8 @@ class Store:
 
 
 class BuildCtx:
-    def __init__(self, store: Store, d: dict, gen: int):
-        self.store, self.d, self.gen = store, d, gen
+    def __init__(self, store: Store, d: dict, gen: int, batch: dict | None = None):
+        self.store, self.d, self.gen, self.batch = store, d, gen, batch
         self.domain = d["domain"]
         self.build_time = d["build_time"]
 
@@ -223,6 +234,24 @@ class BuildCtx:
         with self.store.lock:
             if not self.cancelled():
                 self.d["spent"] += units
+                if self.batch is not None:
+                    self.batch["spent"] += units
+                    self.batch["reserved"] -= units
+
+    def batch_reserve(self, units: int) -> bool:
+        if self.batch is None:
+            return True
+        with self.store.lock:
+            b = self.batch
+            if b["spent"] + b["reserved"] + units > b["budget"]:
+                return False
+            b["reserved"] += units
+            return True
+
+    def batch_release(self, units: int):
+        if self.batch is not None:
+            with self.store.lock:
+                self.batch["reserved"] -= units
 
     def finish(self, ready: bool, result):
         with self.store.lock:
@@ -231,6 +260,8 @@ class BuildCtx:
             d = self.d
             t = self.build_time
             spend = d["spent"] - d["spent_before"]
+            if self.batch is not None and d["domain"] in self.batch["running"]:
+                self.batch["running"].remove(d["domain"])
             if ready and result is not None:
                 fields, feed = assemble(d, t, result)  # mutates history/seen; all-or-nothing under the lock
                 new_changes = []
@@ -244,11 +275,12 @@ class BuildCtx:
                 d["fields"] = fields
                 d["researched_at"] = t
                 d["state"] = d["last_state"] = "ready"
-                self.store.commit(dossiers=[d], changes=new_changes, meta=True)
+                self.store.commit(dossiers=[d], changes=new_changes, meta=True,
+                                  batches=[self.batch] if self.batch is not None else ())
             else:
                 d["builds"].append({"time": t, "outcome": "failed", "spend": spend})
                 d["state"] = d["last_state"] = "failed"
-                self.store.commit(dossiers=[d])
+                self.store.commit(dossiers=[d], batches=[self.batch] if self.batch is not None else ())
 
 
 store = Store()
@@ -386,6 +418,7 @@ async def export_state():
                              "body": copy.deepcopy(v["body"])} for k, v in store.idem.items()],
             "next_dossier": store.next_dossier,
             "changes": copy.deepcopy(store.changes), "next_seq": store.next_seq,
+            "batches": [dbm.batch_blob(b) for b in store.batches.values()], "next_batch": store.next_batch,
             "schema": 4,
         }
         return {"track": "dossier", "format_version": 1, "state": json.loads(json.dumps(state))}
@@ -514,8 +547,18 @@ def parse_state(st) -> dict:
         raise
     except Exception:
         raise _bad_state()
+    batches = {}
+    for b in st.get("batches", []):
+        if not (isinstance(b.get("id"), str) and isinstance(b.get("budget"), int) and isinstance(b.get("spent"), int)
+                and b.get("owner") in users and isinstance(b.get("domains"), list)):
+            raise _bad_state()
+        batches[b["id"]] = {**copy.deepcopy(b), "running": [], "reserved": 0}
+    next_batch = st.get("next_batch", 1 + len(batches))
+    if not isinstance(next_batch, int):
+        raise _bad_state()
     return {"users": users, "emails": emails, "tokens": dict(tokens), "dossiers": dossiers, "idem": idem,
-            "next_dossier": nd, "changes": changes, "next_seq": next_seq}
+            "next_dossier": nd, "changes": changes, "next_seq": next_seq, "batches": batches,
+            "next_batch": max(next_batch, 1 + len(batches))}
 
 
 @app.post("/_test/import")
@@ -606,9 +649,9 @@ def claim_lookup(uid, method, path, key, fp):
     return JSONResponse(copy.deepcopy(rec["body"]), status_code=200)
 
 
-def claim_store(uid, method, path, key, fp, body, dossiers=(), meta=False):
+def claim_store(uid, method, path, key, fp, body, dossiers=(), meta=False, batches=()):
     store.idem[(uid, method, path, key)] = {"fp": fp, "body": copy.deepcopy(body)}
-    store.commit(idem=[(uid, method, path, key)], dossiers=dossiers, meta=meta)
+    store.commit(idem=[(uid, method, path, key)], dossiers=dossiers, meta=meta, batches=batches)
 
 
 @app.post("/dossiers")
@@ -641,6 +684,68 @@ async def create_dossier(request: Request):
             resp, status = {"dossier_id": d["id"], "domain": dom, "state": "building"}, 202
         claim_store(uid, "POST", path, key, fp, resp, dossiers=[d], meta=True)
     return JSONResponse(resp, status_code=status)
+
+
+def batch_view(b: dict) -> dict:
+    return {"batch_id": b["id"], "state": "running" if b["running"] else "done", "budget_units": b["budget"],
+            "spent_units": b["spent"],
+            "dossiers": [{"domain": dom, "state": store.dossiers[dom]["state"]} for dom in b["domains"]]}
+
+
+@app.post("/batches")
+async def create_batch(request: Request):
+    uid = auth(request)
+    key = idem_key(request)
+    body = await read_json_object(request)
+    check_key_len(key)
+    path = request.scope.get("raw_path", b"").decode() or request.url.path
+    fp = canon({k: body[k] for k in ("domains", "budget_units") if k in body})
+    with store.lock:
+        hit = claim_lookup(uid, "POST", path, key, fp)
+        if hit is not None:
+            return hit
+        doms = body.get("domains")
+        if doms is None:
+            raise ApiError(422, "validation_failed", "domains is required")
+        if not isinstance(doms, list) or any(not isinstance(x, str) for x in doms):
+            raise ApiError(400, "malformed_request", "domains must be an array of strings")  # R43
+        if not 1 <= len(doms) <= 50:
+            raise ApiError(422, "validation_failed", "domains must hold 1 to 50 entries")
+        norm = [normalise_domain(x) for x in doms]
+        if len(set(norm)) != len(norm):
+            raise ApiError(422, "validation_failed", "duplicate domains")
+        bu = body.get("budget_units")
+        if bu is None or isinstance(bu, bool) or not isinstance(bu, int) or not 1 <= bu <= 100000:  # R42
+            raise ApiError(422, "validation_failed", "budget_units must be an integer from 1 to 100000")
+        b = {"id": f"b_{store.next_batch}", "owner": uid, "budget": bu, "spent": 0, "reserved": 0, "domains": norm,
+             "running": []}
+        store.next_batch += 1
+        store.batches[b["id"]] = b
+        created = []
+        for dom in norm:
+            if dom in store.dossiers:
+                continue  # existing dossier: not researched by the batch, costs nothing
+            d = {"id": f"d_{store.next_dossier}", "domain": dom, "state": "building", "last_state": None,
+                 "researched_at": None, "spent": 0, "spent_before": 0, "fields": blank_fields(),
+                 "build_time": None, **new_dossier_extras()}
+            store.next_dossier += 1
+            store.dossiers[dom] = d
+            b["running"].append(dom)
+            store.start_build(d, batch=b)
+            created.append(d)
+        resp = batch_view(b)
+        claim_store(uid, "POST", path, key, fp, resp, dossiers=created, meta=True, batches=[b])
+    return JSONResponse(resp, status_code=202)
+
+
+@app.get("/batches/{batch_id}")
+async def get_batch(batch_id: str, request: Request):
+    uid = auth(request)
+    with store.lock:
+        b = store.batches.get(batch_id)
+        if b is None or b["owner"] != uid:
+            raise ApiError(404, "not_found", "no such batch")
+        return batch_view(b)
 
 
 @app.post("/dossiers/{domain}/refresh")
