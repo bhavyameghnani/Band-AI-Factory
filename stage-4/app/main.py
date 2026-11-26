@@ -115,7 +115,9 @@ class Store:
         self.active = 0  # builds currently running or queued in the pool
         self.clock = None
         self.pool = ThreadPoolExecutor(max_workers=64)  # up to 50 batch builds run concurrently (M4-35)
-        self.db = dbm.DB(os.path.join(os.environ.get("DOSSIER_DATA_DIR", "/app/data"), "state.db"))
+        data_dir = os.environ.get("DOSSIER_DATA_DIR", "/app/data")
+        self.db = dbm.DB(os.path.join(data_dir, "state.db"))
+        self.wal = dbm.WAL(os.path.join(data_dir, "inflight.db"))
         self.clear()
         self.load()
 
@@ -158,9 +160,34 @@ class Store:
         self.next_seq = meta.get("next_seq", 1)
         ck = meta.get("clock")
         self.clock = datetime.fromisoformat(ck) if ck else None
+        self.recover_interrupted()
+
+    def recover_interrupted(self):
+        """R47: builds the previous process left running end FAILED now (fields/history/feed untouched). Every unit it
+        reserved or billed counts (unfinished reservations at full cost): in the dossier and in its batch."""
+        rows = self.wal.rows()
+        touched_d, touched_b = [], {}
+        for dom, r in rows.items():
+            d = self.dossiers.get(dom)
+            if d is not None and not any(b.get("bid") == r["bid"] for b in d["builds"]):  # not already finished
+                spend = r["billed"] + r["reserved"]
+                d["builds"].append({"time": r["time"], "outcome": "failed", "spend": spend, "bid": r["bid"]})
+                d["spent"] += spend
+                d["spent_before"] = d["spent"]
+                d["state"] = d["last_state"] = "failed"
+                touched_d.append(d)
+                b = self.batches.get(r.get("batch") or "")
+                if b is not None:
+                    b["spent"] += spend
+                    touched_b[b["id"]] = b
+        if touched_d or touched_b:
+            self.commit(dossiers=touched_d, batches=list(touched_b.values()))
+        for dom in rows:
+            self.wal.delete(dom)
 
     def save_all(self):
         """Replace the whole durable state with the in-memory state (reset / import), in one transaction."""
+        self.wal.wipe()
         with self.db.tx():
             self.db.wipe()
             for uid, u in self.users.items():
@@ -207,6 +234,8 @@ class Store:
         d["spent_before"] = d["spent"]
         d["build_time"] = self.now().isoformat()
         ctx = BuildCtx(self, d, self.gen, batch)
+        self.wal.put(d["domain"], {"bid": ctx.bid, "batch": batch["id"] if batch else None,
+                                   "spent_before": d["spent_before"], "billed": 0, "reserved": 0, "time": d["build_time"]})
         with self.lock:
             self.active += 1
         self.pool.submit(self._run, ctx)
@@ -224,15 +253,37 @@ class Store:
 class BuildCtx:
     def __init__(self, store: Store, d: dict, gen: int, batch: dict | None = None):
         self.store, self.d, self.gen, self.batch = store, d, gen, batch
+        self.bid = secrets.token_hex(8)
+        self.billed = 0
+        self.reserved = 0
         self.domain = d["domain"]
         self.build_time = d["build_time"]
 
     def cancelled(self) -> bool:
         return self.store.gen != self.gen
 
+    def _wal(self):
+        if not self.cancelled():
+            self.store.wal.put(self.domain, {"bid": self.bid, "batch": self.batch["id"] if self.batch else None,
+                                             "spent_before": self.d["spent_before"], "billed": self.billed,
+                                             "reserved": self.reserved, "time": self.build_time})
+
+    def wal_reserve(self, units: int):
+        with self.store.lock:
+            self.reserved += units
+            self._wal()
+
+    def wal_release(self, units: int):
+        with self.store.lock:
+            self.reserved -= units
+            self._wal()
+
     def charge(self, units: int):
         with self.store.lock:
             if not self.cancelled():
+                self.reserved -= units
+                self.billed += units
+                self._wal()
                 self.d["spent"] += units
                 if self.batch is not None:
                     self.batch["spent"] += units
@@ -262,6 +313,7 @@ class BuildCtx:
             spend = d["spent"] - d["spent_before"]
             if self.batch is not None and d["domain"] in self.batch["running"]:
                 self.batch["running"].remove(d["domain"])
+            bid = self.bid
             if ready and result is not None:
                 fields, feed = assemble(d, t, result)  # mutates history/seen; all-or-nothing under the lock
                 new_changes = []
@@ -270,7 +322,7 @@ class BuildCtx:
                     self.store.changes.append(c)
                     new_changes.append(c)
                     self.store.next_seq += 1
-                d["builds"].append({"time": t, "outcome": "ready", "spend": spend,
+                d["builds"].append({"time": t, "outcome": "ready", "spend": spend, "bid": bid,
                                     "fields": copy.deepcopy(fields), "pages": result["pages"]})
                 d["fields"] = fields
                 d["researched_at"] = t
@@ -278,9 +330,10 @@ class BuildCtx:
                 self.store.commit(dossiers=[d], changes=new_changes, meta=True,
                                   batches=[self.batch] if self.batch is not None else ())
             else:
-                d["builds"].append({"time": t, "outcome": "failed", "spend": spend})
+                d["builds"].append({"time": t, "outcome": "failed", "spend": spend, "bid": bid})
                 d["state"] = d["last_state"] = "failed"
                 self.store.commit(dossiers=[d], batches=[self.batch] if self.batch is not None else ())
+            self.store.wal.delete(self.domain)
 
 
 store = Store()

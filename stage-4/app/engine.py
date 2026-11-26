@@ -80,12 +80,14 @@ class Budget:
             if self.spent + units > CAP or not self.ctx.batch_reserve(units):
                 return False
             self.spent += units
+            self.ctx.wal_reserve(units)  # write-ahead: durable before the provider call is issued (R46)
             return True
 
     def refund(self, units: int):
         with self.lock:
             self.spent -= units
             self.ctx.batch_release(units)
+            self.ctx.wal_release(units)
 
     def settle(self, units: int):
         """units finally charged for a call: record against the dossier."""

@@ -339,7 +339,8 @@ def test_kill9_restart_preserves_state_and_builds_killed_midrun_revert():
         mock("/_mock/faults", {"provider": "nimble", "methods": ["search"], "mode": "none"})
         p = _start(port, data)
         d3 = _call(port, "GET", f"/dossiers/{D}", headers=H)[1]
-        assert d3["state"] == "ready" and d3["fields"] == before["d"]["fields"]
+        # stage 4 (M4-50/R47): the interrupted build ends FAILED at startup (stage 3 left the state as ready); fields unchanged
+        assert d3["state"] == "failed" and d3["fields"] == before["d"]["fields"]
         assert _call(port, "GET", "/changes", headers=H)[1] == before["feed"]
         # new entries continue the sequence
         assert _call(port, "POST", "/_test/clock", {"now": "2026-03-06T09:00:00+00:00"})[0] == 204
