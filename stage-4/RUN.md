@@ -1,12 +1,12 @@
-# Dossier service — stage 3
+# Dossier service — stage 4
 
 Build and start (no manual setup):
 
 ```sh
-docker build -t dossier-stage3 . && \
+docker build -t dossier-stage4 . && \
 docker run -d --name dossier -p 8080:8080 -e PORT=8080 \
   -e NIMBLE_API_KEY=... -e NIMBLE_BASE_URL=... \
-  [-e TAVILY_API_KEY=... -e TAVILY_BASE_URL=...] dossier-stage3
+  [-e TAVILY_API_KEY=... -e TAVILY_BASE_URL=...] dossier-stage4
 ```
 
 - `GET /health` -> 200 `{"status":"ok"}` (no provider call; only after saved state is loaded).
@@ -50,3 +50,16 @@ history, feed and learned-at: `app/history.py`; durable store: `app/db.py`.
 `pip install pytest httpx playwright && playwright install chromium`, run the mock web, then
 `MOCK_URL=http://localhost:8090 pytest tests` (UI tests start their own service on `UI_PORT`, default 8099; tests use a
 temporary `DOSSIER_DATA_DIR`). Without the mock most tests skip, so run them with it.
+
+
+## Stage 4 additions
+- Lineage and origins: `Registrant`, `Canonical` (<=3 hops, originals fetched only for pages that yielded candidates),
+  `First-Published-By`; own pages need the company as registrant (lookalikes are aggregators). Every field carries
+  `origins`, `corroborated`, `corroborated_since`; candidates carry `origin`. Eighth field `investors`.
+- `POST /batches` / `GET /batches/{id}`: up to 50 domains, a hard `budget_units` ceiling enforced by atomic
+  reserve-before-call, builds run concurrently (each still capped at 80 units).
+- Retries (nimble only, no web_router-internal retries): 5xx up to 3 retries after 0.3 s, 429 after >= 1.1 s.
+- Write-ahead spend journal (`$DOSSIER_DATA_DIR/inflight.db`): a build still running when the process is killed ends
+  FAILED at the next start (fields, history and feed untouched); every unit reserved or billed counts in its dossier
+  and batch. A new `POST /dossiers/{d}/refresh` then starts a fresh build.
+- Upgrade: exports of the sealed stage-1, stage-2 and stage-3 services import (no provider call; investors unknown).

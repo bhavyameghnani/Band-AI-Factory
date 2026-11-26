@@ -1,0 +1,3575 @@
+{
+ "token": "BW2-9uGdxnaQVOfIzsgzrDKBPnlkScIBfzbG_Zm-824",
+ "export": {
+  "track": "dossier",
+  "format_version": 1,
+  "state": {
+   "users": [
+    {
+     "id": "u_ada",
+     "email": "ada@example.com",
+     "display_name": "Ada",
+     "salt": "75dfff60914619c16715daceb7acb088",
+     "hash": "6b618d24c4b34fffb6a7c58c34765a080e36e2723424dbb8749e370eb1fe5f2d22484cdd4ddb8057e104b0ae4896fd72a0c40e1b44d518d250c532e29da2a037"
+    }
+   ],
+   "tokens": {
+    "BW2-9uGdxnaQVOfIzsgzrDKBPnlkScIBfzbG_Zm-824": "u_ada"
+   },
+   "dossiers": [
+    {
+     "id": "d_1",
+     "domain": "halvorsen-robotics.test",
+     "state": "ready",
+     "researched_at": "2026-03-02T09:00:00+00:00",
+     "spent": 110,
+     "fields": {
+      "legal_name": {
+       "value": "Halvorsen Robotics AS",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companies-register.test/entity/84134936/officers",
+         "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+         "provider": "nimble"
+        },
+        {
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Halvorsen Robotics AS",
+         "url": "https://companies-register.test/entity/84134936/officers",
+         "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+         "provider": "nimble",
+         "kind": "filing",
+         "published_at": "2025-07-27T17:45:00+00:00",
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": "2025-07-27",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        },
+        {
+         "value": "Halvorsen Robotics AS",
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": null,
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": false
+        }
+       ],
+       "true_from": "2025-07-27",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "hq_city": {
+       "value": "Valencia",
+       "status": "contested",
+       "citations": [
+        {
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Valencia",
+         "url": "https://halvorsen-robotics.test/company",
+         "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": null,
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        },
+        {
+         "value": "Utrecht",
+         "url": "https://startupindex.test/companies/halvorsen-robotics",
+         "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+         "provider": "nimble",
+         "kind": "aggregator",
+         "published_at": "2025-11-08T08:00:00+00:00",
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": "2025-11-08",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": false
+        }
+       ],
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "ceo": {
+       "value": "Marcus Abbott",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://halvorsen-robotics.test/leadership",
+         "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+         "provider": "nimble"
+        },
+        {
+         "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+         "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Marcus Abbott",
+         "url": "https://halvorsen-robotics.test/leadership",
+         "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": "2026-03-17",
+         "learned_at": "2026-03-02T09:00:00+00:00",
+         "selected": true
+        },
+        {
+         "value": "Marcus Abbott",
+         "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+         "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+         "provider": "nimble",
+         "kind": "news",
+         "published_at": "2026-03-18T13:15:00+00:00",
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": "2026-03-18",
+         "learned_at": "2026-03-02T09:00:00+00:00",
+         "selected": false
+        }
+       ],
+       "true_from": "2026-03-17",
+       "learned_at": "2026-03-02T09:00:00+00:00"
+      },
+      "founded_year": {
+       "value": 2019,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companies-register.test/entity/84134936",
+         "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": 2019,
+         "url": "https://companies-register.test/entity/84134936",
+         "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+         "provider": "nimble",
+         "kind": "filing",
+         "published_at": "2025-04-14T09:30:00+00:00",
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": "2025-04-14",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ],
+       "true_from": "2025-04-14",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "headcount_range": {
+       "value": "1001-5000",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://startupindex.test/companies/halvorsen-robotics",
+         "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "1001-5000",
+         "url": "https://startupindex.test/companies/halvorsen-robotics",
+         "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+         "provider": "nimble",
+         "kind": "aggregator",
+         "published_at": "2025-11-08T08:00:00+00:00",
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": "2025-11-08",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ],
+       "true_from": "2025-11-08",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "funding_total": {
+       "value": 75000000,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+         "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": 75000000,
+         "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+         "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+         "provider": "nimble",
+         "kind": "news",
+         "published_at": "2025-04-17T15:30:00+00:00",
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": "2025-04-17",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ],
+       "true_from": "2025-04-17",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "executives": {
+       "value": [
+        {
+         "title": "cto",
+         "name": "Dmitri Fenwick"
+        }
+       ],
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://halvorsen-robotics.test/executive-team",
+         "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Dmitri Fenwick",
+         "url": "https://halvorsen-robotics.test/executive-team",
+         "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-02T09:00:00+00:00",
+         "true_from": "2023-10-06",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true,
+         "title": "cto"
+        }
+       ],
+       "true_from": "2023-10-06",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      }
+     },
+     "last_state": "ready",
+     "builds": [
+      {
+       "time": "2026-03-01T09:00:00+00:00",
+       "outcome": "ready",
+       "spend": 55,
+       "fields": {
+        "legal_name": {
+         "value": "Halvorsen Robotics AS",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://companies-register.test/entity/84134936/officers",
+           "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+           "provider": "nimble"
+          },
+          {
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Halvorsen Robotics AS",
+           "url": "https://companies-register.test/entity/84134936/officers",
+           "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+           "provider": "nimble",
+           "kind": "filing",
+           "published_at": "2025-07-27T17:45:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-07-27",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          },
+          {
+           "value": "Halvorsen Robotics AS",
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": null,
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": false
+          }
+         ],
+         "true_from": "2025-07-27",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "hq_city": {
+         "value": "Valencia",
+         "status": "contested",
+         "citations": [
+          {
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Valencia",
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": null,
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          },
+          {
+           "value": "Utrecht",
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2025-11-08T08:00:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-11-08",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": false
+          }
+         ],
+         "true_from": null,
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "ceo": {
+         "value": "Priya Dalton",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://halvorsen-robotics.test/leadership",
+           "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Priya Dalton",
+           "url": "https://halvorsen-robotics.test/leadership",
+           "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2023-05-13",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2023-05-13",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "founded_year": {
+         "value": 2019,
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://companies-register.test/entity/84134936",
+           "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": 2019,
+           "url": "https://companies-register.test/entity/84134936",
+           "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+           "provider": "nimble",
+           "kind": "filing",
+           "published_at": "2025-04-14T09:30:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-04-14",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2025-04-14",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "headcount_range": {
+         "value": "1001-5000",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "1001-5000",
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2025-11-08T08:00:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-11-08",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2025-11-08",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "funding_total": {
+         "value": 75000000,
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+           "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": 75000000,
+           "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+           "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2025-04-17T15:30:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-04-17",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2025-04-17",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "executives": {
+         "value": [
+          {
+           "title": "cto",
+           "name": "Dmitri Fenwick"
+          }
+         ],
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://halvorsen-robotics.test/executive-team",
+           "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Dmitri Fenwick",
+           "url": "https://halvorsen-robotics.test/executive-team",
+           "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2023-10-06",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true,
+           "title": "cto"
+          }
+         ],
+         "true_from": "2023-10-06",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        }
+       },
+       "pages": {
+        "https://b2b-catalogue.test/halvorsen-robotics": {
+         "true_from": "2025-11-19",
+         "cands": []
+        },
+        "https://bizlistings.test/halvorsen-robotics": {
+         "true_from": "2025-12-14",
+         "cands": []
+        },
+        "https://brightwater-labs.test/about/leadership": {
+         "true_from": "2022-10-03",
+         "cands": []
+        },
+        "https://cityfeed.test/2025/07/halvorsen-robotics-in-the-community": {
+         "true_from": "2025-07-22",
+         "cands": []
+        },
+        "https://companies-register.test/entity/84134936": {
+         "true_from": "2025-04-14",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "filing",
+           "published_at": "2025-04-14T09:30:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-04-14",
+           "field": "founded_year",
+           "value": 2019,
+           "url": "https://companies-register.test/entity/84134936",
+           "excerpt": "Halvorsen Robotics was incorporated in 2019."
+          }
+         ]
+        },
+        "https://companies-register.test/entity/84134936/officers": {
+         "true_from": "2025-07-27",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "filing",
+           "published_at": "2025-07-27T17:45:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-07-27",
+           "field": "legal_name",
+           "value": "Halvorsen Robotics AS",
+           "url": "https://companies-register.test/entity/84134936/officers",
+           "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics."
+          }
+         ]
+        },
+        "https://companyfile.test/companies/mosaic-freight": {
+         "true_from": "2025-04-23",
+         "cands": []
+        },
+        "https://companyfile.test/companies/tidemark-energy": {
+         "true_from": "2024-04-03",
+         "cands": []
+        },
+        "https://corvid-security.test/about/leadership": {
+         "true_from": "2023-12-25",
+         "cands": []
+        },
+        "https://corvid-security.test/company": {
+         "true_from": null,
+         "cands": []
+        },
+        "https://ferncliff-foods.test/about/leadership": {
+         "true_from": "2024-02-15",
+         "cands": []
+        },
+        "https://halvorsen-robotics.test/company": {
+         "true_from": null,
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": null,
+           "field": "hq_city",
+           "value": "Valencia",
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region."
+          },
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": null,
+           "field": "legal_name",
+           "value": "Halvorsen Robotics AS",
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets."
+          }
+         ]
+        },
+        "https://halvorsen-robotics.test/executive-team": {
+         "true_from": "2023-10-06",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2023-10-06",
+           "field": "executives",
+           "title": "cto",
+           "value": "Dmitri Fenwick",
+           "url": "https://halvorsen-robotics.test/executive-team",
+           "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test."
+          }
+         ]
+        },
+        "https://halvorsen-robotics.test/leadership": {
+         "true_from": "2023-05-13",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2023-05-13",
+           "field": "ceo",
+           "value": "Priya Dalton",
+           "url": "https://halvorsen-robotics.test/leadership",
+           "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction."
+          }
+         ]
+        },
+        "https://larkspur-health.test/executive-team": {
+         "true_from": "2024-04-24",
+         "cands": []
+        },
+        "https://ostrava-mobility.test/company": {
+         "true_from": null,
+         "cands": []
+        },
+        "https://startupindex.test/companies/ferncliff-foods": {
+         "true_from": "2026-01-19",
+         "cands": []
+        },
+        "https://startupindex.test/companies/halvorsen-robotics": {
+         "true_from": "2025-11-08",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2025-11-08T08:00:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-11-08",
+           "field": "hq_city",
+           "value": "Utrecht",
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Halvorsen Robotics is headquartered in Utrecht."
+          },
+          {
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2025-11-08T08:00:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-11-08",
+           "field": "headcount_range",
+           "value": "1001-5000",
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees."
+          }
+         ]
+        },
+        "https://startupindex.test/companies/ostrava-mobility": {
+         "true_from": "2025-10-16",
+         "cands": []
+        },
+        "https://supplierfinder.test/halvorsen-robotics": {
+         "true_from": "2025-05-17",
+         "cands": []
+        },
+        "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets": {
+         "true_from": "2025-04-17",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2025-04-17T15:30:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-04-17",
+           "field": "funding_total",
+           "value": 75000000,
+           "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+           "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far."
+          }
+         ]
+        },
+        "https://the-weekly-roundup.test/2025/12/halvorsen-robotics-in-brief": {
+         "true_from": "2025-12-18",
+         "cands": []
+        },
+        "https://tidemark-energy.test/about/leadership": {
+         "true_from": "2023-02-23",
+         "cands": []
+        },
+        "https://tidemark-energy.test/news/tidemark-energy-widens-its-reach": {
+         "true_from": "2025-03-14",
+         "cands": []
+        },
+        "https://tradepress-online.test/2025/12/halvorsen-robotics-talks-to-regional-logistics-firms": {
+         "true_from": "2025-12-21",
+         "cands": []
+        },
+        "https://vendorlist.test/halvorsen-robotics": {
+         "true_from": "2025-06-13",
+         "cands": []
+        }
+       }
+      },
+      {
+       "time": "2026-03-02T09:00:00+00:00",
+       "outcome": "ready",
+       "spend": 55,
+       "fields": {
+        "legal_name": {
+         "value": "Halvorsen Robotics AS",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://companies-register.test/entity/84134936/officers",
+           "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+           "provider": "nimble"
+          },
+          {
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Halvorsen Robotics AS",
+           "url": "https://companies-register.test/entity/84134936/officers",
+           "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+           "provider": "nimble",
+           "kind": "filing",
+           "published_at": "2025-07-27T17:45:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-07-27",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          },
+          {
+           "value": "Halvorsen Robotics AS",
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": null,
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": false
+          }
+         ],
+         "true_from": "2025-07-27",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "hq_city": {
+         "value": "Valencia",
+         "status": "contested",
+         "citations": [
+          {
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Valencia",
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": null,
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          },
+          {
+           "value": "Utrecht",
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2025-11-08T08:00:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-11-08",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": false
+          }
+         ],
+         "true_from": null,
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "ceo": {
+         "value": "Marcus Abbott",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://halvorsen-robotics.test/leadership",
+           "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+           "provider": "nimble"
+          },
+          {
+           "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+           "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Marcus Abbott",
+           "url": "https://halvorsen-robotics.test/leadership",
+           "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2026-03-17",
+           "learned_at": "2026-03-02T09:00:00+00:00",
+           "selected": true
+          },
+          {
+           "value": "Marcus Abbott",
+           "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+           "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2026-03-18T13:15:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2026-03-18",
+           "learned_at": "2026-03-02T09:00:00+00:00",
+           "selected": false
+          }
+         ],
+         "true_from": "2026-03-17",
+         "learned_at": "2026-03-02T09:00:00+00:00"
+        },
+        "founded_year": {
+         "value": 2019,
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://companies-register.test/entity/84134936",
+           "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": 2019,
+           "url": "https://companies-register.test/entity/84134936",
+           "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+           "provider": "nimble",
+           "kind": "filing",
+           "published_at": "2025-04-14T09:30:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-04-14",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2025-04-14",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "headcount_range": {
+         "value": "1001-5000",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "1001-5000",
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2025-11-08T08:00:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-11-08",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2025-11-08",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "funding_total": {
+         "value": 75000000,
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+           "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": 75000000,
+           "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+           "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2025-04-17T15:30:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-04-17",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2025-04-17",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "executives": {
+         "value": [
+          {
+           "title": "cto",
+           "name": "Dmitri Fenwick"
+          }
+         ],
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://halvorsen-robotics.test/executive-team",
+           "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Dmitri Fenwick",
+           "url": "https://halvorsen-robotics.test/executive-team",
+           "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2023-10-06",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true,
+           "title": "cto"
+          }
+         ],
+         "true_from": "2023-10-06",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        }
+       },
+       "pages": {
+        "https://b2b-catalogue.test/halvorsen-robotics": {
+         "true_from": "2025-11-19",
+         "cands": []
+        },
+        "https://bizlistings.test/halvorsen-robotics": {
+         "true_from": "2025-12-14",
+         "cands": []
+        },
+        "https://cityfeed.test/2025/07/halvorsen-robotics-in-the-community": {
+         "true_from": "2025-07-22",
+         "cands": []
+        },
+        "https://companies-register.test/entity/84134936": {
+         "true_from": "2025-04-14",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "filing",
+           "published_at": "2025-04-14T09:30:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-04-14",
+           "field": "founded_year",
+           "value": 2019,
+           "url": "https://companies-register.test/entity/84134936",
+           "excerpt": "Halvorsen Robotics was incorporated in 2019."
+          }
+         ]
+        },
+        "https://companies-register.test/entity/84134936/officers": {
+         "true_from": "2025-07-27",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "filing",
+           "published_at": "2025-07-27T17:45:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-07-27",
+           "field": "legal_name",
+           "value": "Halvorsen Robotics AS",
+           "url": "https://companies-register.test/entity/84134936/officers",
+           "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics."
+          }
+         ]
+        },
+        "https://companyfile.test/companies/mosaic-freight": {
+         "true_from": "2026-04-11",
+         "cands": []
+        },
+        "https://companyfile.test/companies/tidemark-energy": {
+         "true_from": "2024-04-03",
+         "cands": []
+        },
+        "https://corvid-security.test/about/leadership": {
+         "true_from": "2023-12-25",
+         "cands": []
+        },
+        "https://corvid-security.test/company": {
+         "true_from": null,
+         "cands": []
+        },
+        "https://ferncliff-foods.test/about/leadership": {
+         "true_from": "2024-02-15",
+         "cands": []
+        },
+        "https://halvorsen-robotics.test/company": {
+         "true_from": null,
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": null,
+           "field": "hq_city",
+           "value": "Valencia",
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region."
+          },
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": null,
+           "field": "legal_name",
+           "value": "Halvorsen Robotics AS",
+           "url": "https://halvorsen-robotics.test/company",
+           "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets."
+          }
+         ]
+        },
+        "https://halvorsen-robotics.test/executive-team": {
+         "true_from": "2023-10-06",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2023-10-06",
+           "field": "executives",
+           "title": "cto",
+           "value": "Dmitri Fenwick",
+           "url": "https://halvorsen-robotics.test/executive-team",
+           "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test."
+          }
+         ]
+        },
+        "https://halvorsen-robotics.test/leadership": {
+         "true_from": "2026-03-17",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2026-03-17",
+           "field": "ceo",
+           "value": "Marcus Abbott",
+           "url": "https://halvorsen-robotics.test/leadership",
+           "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott."
+          }
+         ]
+        },
+        "https://larkspur-health.test/executive-team": {
+         "true_from": "2024-04-24",
+         "cands": []
+        },
+        "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive": {
+         "true_from": "2026-03-18",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2026-03-18T13:15:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2026-03-18",
+           "field": "ceo",
+           "value": "Marcus Abbott",
+           "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+           "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month."
+          }
+         ]
+        },
+        "https://ostrava-mobility.test/company": {
+         "true_from": null,
+         "cands": []
+        },
+        "https://startupindex.test/companies/ferncliff-foods": {
+         "true_from": "2026-01-19",
+         "cands": []
+        },
+        "https://startupindex.test/companies/halvorsen-robotics": {
+         "true_from": "2025-11-08",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2025-11-08T08:00:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-11-08",
+           "field": "hq_city",
+           "value": "Utrecht",
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Halvorsen Robotics is headquartered in Utrecht."
+          },
+          {
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2025-11-08T08:00:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-11-08",
+           "field": "headcount_range",
+           "value": "1001-5000",
+           "url": "https://startupindex.test/companies/halvorsen-robotics",
+           "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees."
+          }
+         ]
+        },
+        "https://startupindex.test/companies/ostrava-mobility": {
+         "true_from": "2025-10-16",
+         "cands": []
+        },
+        "https://supplierfinder.test/halvorsen-robotics": {
+         "true_from": "2025-05-17",
+         "cands": []
+        },
+        "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets": {
+         "true_from": "2025-04-17",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2025-04-17T15:30:00+00:00",
+           "retrieved_at": "2026-03-02T09:00:00+00:00",
+           "true_from": "2025-04-17",
+           "field": "funding_total",
+           "value": 75000000,
+           "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+           "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far."
+          }
+         ]
+        },
+        "https://the-weekly-roundup.test/2025/12/halvorsen-robotics-in-brief": {
+         "true_from": "2025-12-18",
+         "cands": []
+        },
+        "https://tidemark-energy.test/about/leadership": {
+         "true_from": "2023-02-23",
+         "cands": []
+        },
+        "https://tidemark-energy.test/news/tidemark-energy-widens-its-reach": {
+         "true_from": "2025-03-14",
+         "cands": []
+        },
+        "https://tradepress-online.test/2025/12/halvorsen-robotics-talks-to-regional-logistics-firms": {
+         "true_from": "2025-12-21",
+         "cands": []
+        },
+        "https://vendorlist.test/halvorsen-robotics": {
+         "true_from": "2025-06-13",
+         "cands": []
+        }
+       }
+      }
+     ],
+     "history": {
+      "legal_name": [
+       {
+        "type": "initial",
+        "value": "Halvorsen Robotics AS",
+        "true_from": "2025-07-27",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://companies-register.test/entity/84134936/officers",
+          "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+          "provider": "nimble"
+         },
+         {
+          "url": "https://halvorsen-robotics.test/company",
+          "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "hq_city": [
+       {
+        "type": "initial",
+        "value": "Valencia",
+        "true_from": null,
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://halvorsen-robotics.test/company",
+          "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "ceo": [
+       {
+        "type": "initial",
+        "value": "Priya Dalton",
+        "true_from": "2023-05-13",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://halvorsen-robotics.test/leadership",
+          "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+          "provider": "nimble"
+         }
+        ]
+       },
+       {
+        "type": "change",
+        "value": "Marcus Abbott",
+        "true_from": "2026-03-17",
+        "learned_at": "2026-03-02T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://halvorsen-robotics.test/leadership",
+          "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+          "provider": "nimble"
+         },
+         {
+          "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+          "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "founded_year": [
+       {
+        "type": "initial",
+        "value": 2019,
+        "true_from": "2025-04-14",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://companies-register.test/entity/84134936",
+          "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "headcount_range": [
+       {
+        "type": "initial",
+        "value": "1001-5000",
+        "true_from": "2025-11-08",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://startupindex.test/companies/halvorsen-robotics",
+          "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "funding_total": [
+       {
+        "type": "initial",
+        "value": 75000000,
+        "true_from": "2025-04-17",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+          "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "executives": [
+       {
+        "type": "initial",
+        "value": [
+         {
+          "title": "cto",
+          "name": "Dmitri Fenwick"
+         }
+        ],
+        "true_from": "2023-10-06",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://halvorsen-robotics.test/executive-team",
+          "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ]
+     },
+     "seen": {
+      "[\"legal_name\", null, \"Halvorsen Robotics AS\", \"https://companies-register.test/entity/84134936/officers\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"legal_name\", null, \"Halvorsen Robotics AS\", \"https://halvorsen-robotics.test/company\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"hq_city\", null, \"Valencia\", \"https://halvorsen-robotics.test/company\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"hq_city\", null, \"Utrecht\", \"https://startupindex.test/companies/halvorsen-robotics\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"ceo\", null, \"Priya Dalton\", \"https://halvorsen-robotics.test/leadership\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"founded_year\", null, 2019, \"https://companies-register.test/entity/84134936\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"headcount_range\", null, \"1001-5000\", \"https://startupindex.test/companies/halvorsen-robotics\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"funding_total\", null, 75000000, \"https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"executives\", \"cto\", \"Dmitri Fenwick\", \"https://halvorsen-robotics.test/executive-team\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"ceo\", null, \"Marcus Abbott\", \"https://halvorsen-robotics.test/leadership\", \"nimble\"]": "2026-03-02T09:00:00+00:00",
+      "[\"ceo\", null, \"Marcus Abbott\", \"https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive\", \"nimble\"]": "2026-03-02T09:00:00+00:00"
+     }
+    },
+    {
+     "id": "d_2",
+     "domain": "pemberton-analytics.test",
+     "state": "ready",
+     "researched_at": "2026-03-01T09:00:00+00:00",
+     "spent": 53,
+     "fields": {
+      "legal_name": {
+       "value": "Pemberton Analytics LLC",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Pemberton Analytics LLC",
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2021-03-22",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ],
+       "true_from": "2021-03-22",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "hq_city": {
+       "value": "Galway",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Galway",
+         "url": "https://pemberton-analytics.test/company",
+         "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2021-03-22",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ],
+       "true_from": "2021-03-22",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "ceo": {
+       "value": "Nadia Varga",
+       "status": "contested",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/leadership",
+         "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Nadia Varga",
+         "url": "https://pemberton-analytics.test/leadership",
+         "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": null,
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        },
+        {
+         "value": "Priya Mensah",
+         "url": "https://techcurrent.test/2025/05/pemberton-analytics-bets-on-shelf-level-demand-forecasts",
+         "excerpt": "\"Our customers asked for this,\" said Pemberton Analytics CEO Priya Mensah.",
+         "provider": "nimble",
+         "kind": "news",
+         "published_at": "2025-05-13T07:15:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2025-05-13",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": false
+        }
+       ],
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "founded_year": {
+       "value": 2011,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Year established for Pemberton Analytics is 2011.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": 2011,
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Year established for Pemberton Analytics is 2011.",
+         "provider": "nimble",
+         "kind": "aggregator",
+         "published_at": "2026-02-12T13:15:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2026-02-12",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ],
+       "true_from": "2026-02-12",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "headcount_range": {
+       "value": "501-1000",
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Pemberton Analytics has 669 employees on record.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "501-1000",
+         "url": "https://companyfile.test/companies/pemberton-analytics",
+         "excerpt": "Pemberton Analytics has 669 employees on record.",
+         "provider": "nimble",
+         "kind": "aggregator",
+         "published_at": "2026-02-12T13:15:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2026-02-12",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ],
+       "true_from": "2026-02-12",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "funding_total": {
+       "value": 83000000,
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+         "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": 83000000,
+         "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+         "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+         "provider": "nimble",
+         "kind": "news",
+         "published_at": "2026-01-28T10:00:00+00:00",
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2026-01-28",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true
+        }
+       ],
+       "true_from": "2026-01-28",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      },
+      "executives": {
+       "value": [
+        {
+         "title": "cfo",
+         "name": "Dmitri Beaumont"
+        },
+        {
+         "title": "coo",
+         "name": "Selma Lowther"
+        },
+        {
+         "title": "cto",
+         "name": "Anika Ingram"
+        }
+       ],
+       "status": "known",
+       "citations": [
+        {
+         "url": "https://pemberton-analytics.test/executive-team",
+         "excerpt": "Dmitri Beaumont serves as pemberton-analytics.test chief financial officer.",
+         "provider": "nimble"
+        },
+        {
+         "url": "https://pemberton-analytics.test/executive-team",
+         "excerpt": "Selma Lowther is the chief operating officer of pemberton-analytics.test.",
+         "provider": "nimble"
+        },
+        {
+         "url": "https://pemberton-analytics.test/executive-team",
+         "excerpt": "Engineering at pemberton-analytics.test answers to CTO Anika Ingram.",
+         "provider": "nimble"
+        }
+       ],
+       "candidates": [
+        {
+         "value": "Dmitri Beaumont",
+         "url": "https://pemberton-analytics.test/executive-team",
+         "excerpt": "Dmitri Beaumont serves as pemberton-analytics.test chief financial officer.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2022-07-07",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true,
+         "title": "cfo"
+        },
+        {
+         "value": "Selma Lowther",
+         "url": "https://pemberton-analytics.test/executive-team",
+         "excerpt": "Selma Lowther is the chief operating officer of pemberton-analytics.test.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2022-07-07",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true,
+         "title": "coo"
+        },
+        {
+         "value": "Anika Ingram",
+         "url": "https://pemberton-analytics.test/executive-team",
+         "excerpt": "Engineering at pemberton-analytics.test answers to CTO Anika Ingram.",
+         "provider": "nimble",
+         "kind": "own",
+         "published_at": null,
+         "retrieved_at": "2026-03-01T09:00:00+00:00",
+         "true_from": "2022-07-07",
+         "learned_at": "2026-03-01T09:00:00+00:00",
+         "selected": true,
+         "title": "cto"
+        }
+       ],
+       "true_from": "2022-07-07",
+       "learned_at": "2026-03-01T09:00:00+00:00"
+      }
+     },
+     "last_state": "ready",
+     "builds": [
+      {
+       "time": "2026-03-01T09:00:00+00:00",
+       "outcome": "ready",
+       "spend": 53,
+       "fields": {
+        "legal_name": {
+         "value": "Pemberton Analytics LLC",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://pemberton-analytics.test/company",
+           "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Pemberton Analytics LLC",
+           "url": "https://pemberton-analytics.test/company",
+           "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2021-03-22",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2021-03-22",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "hq_city": {
+         "value": "Galway",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://pemberton-analytics.test/company",
+           "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Galway",
+           "url": "https://pemberton-analytics.test/company",
+           "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2021-03-22",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2021-03-22",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "ceo": {
+         "value": "Nadia Varga",
+         "status": "contested",
+         "citations": [
+          {
+           "url": "https://pemberton-analytics.test/leadership",
+           "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Nadia Varga",
+           "url": "https://pemberton-analytics.test/leadership",
+           "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": null,
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          },
+          {
+           "value": "Priya Mensah",
+           "url": "https://techcurrent.test/2025/05/pemberton-analytics-bets-on-shelf-level-demand-forecasts",
+           "excerpt": "\"Our customers asked for this,\" said Pemberton Analytics CEO Priya Mensah.",
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2025-05-13T07:15:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-05-13",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": false
+          }
+         ],
+         "true_from": null,
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "founded_year": {
+         "value": 2011,
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://companyfile.test/companies/pemberton-analytics",
+           "excerpt": "Year established for Pemberton Analytics is 2011.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": 2011,
+           "url": "https://companyfile.test/companies/pemberton-analytics",
+           "excerpt": "Year established for Pemberton Analytics is 2011.",
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2026-02-12T13:15:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2026-02-12",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2026-02-12",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "headcount_range": {
+         "value": "501-1000",
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://companyfile.test/companies/pemberton-analytics",
+           "excerpt": "Pemberton Analytics has 669 employees on record.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "501-1000",
+           "url": "https://companyfile.test/companies/pemberton-analytics",
+           "excerpt": "Pemberton Analytics has 669 employees on record.",
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2026-02-12T13:15:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2026-02-12",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2026-02-12",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "funding_total": {
+         "value": 83000000,
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+           "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": 83000000,
+           "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+           "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2026-01-28T10:00:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2026-01-28",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true
+          }
+         ],
+         "true_from": "2026-01-28",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        },
+        "executives": {
+         "value": [
+          {
+           "title": "cfo",
+           "name": "Dmitri Beaumont"
+          },
+          {
+           "title": "coo",
+           "name": "Selma Lowther"
+          },
+          {
+           "title": "cto",
+           "name": "Anika Ingram"
+          }
+         ],
+         "status": "known",
+         "citations": [
+          {
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Dmitri Beaumont serves as pemberton-analytics.test chief financial officer.",
+           "provider": "nimble"
+          },
+          {
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Selma Lowther is the chief operating officer of pemberton-analytics.test.",
+           "provider": "nimble"
+          },
+          {
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Engineering at pemberton-analytics.test answers to CTO Anika Ingram.",
+           "provider": "nimble"
+          }
+         ],
+         "candidates": [
+          {
+           "value": "Dmitri Beaumont",
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Dmitri Beaumont serves as pemberton-analytics.test chief financial officer.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2022-07-07",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true,
+           "title": "cfo"
+          },
+          {
+           "value": "Selma Lowther",
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Selma Lowther is the chief operating officer of pemberton-analytics.test.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2022-07-07",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true,
+           "title": "coo"
+          },
+          {
+           "value": "Anika Ingram",
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Engineering at pemberton-analytics.test answers to CTO Anika Ingram.",
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2022-07-07",
+           "learned_at": "2026-03-01T09:00:00+00:00",
+           "selected": true,
+           "title": "cto"
+          }
+         ],
+         "true_from": "2022-07-07",
+         "learned_at": "2026-03-01T09:00:00+00:00"
+        }
+       },
+       "pages": {
+        "https://b2b-catalogue.test/pemberton-analytics": {
+         "true_from": "2025-07-15",
+         "cands": []
+        },
+        "https://brightwater-labs.test/about/leadership": {
+         "true_from": "2022-10-03",
+         "cands": []
+        },
+        "https://businessbeat.test/2026/01/pemberton-analytics-profile": {
+         "true_from": "2026-01-28",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2026-01-28T10:00:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2026-01-28",
+           "field": "funding_total",
+           "value": 83000000,
+           "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+           "excerpt": "Pemberton Analytics has raised $83M in total equity funding."
+          }
+         ]
+        },
+        "https://cityfeed.test/2026/02/pemberton-analytics-updates-its-shelf-level-demand-forecasts": {
+         "true_from": "2026-02-10",
+         "cands": []
+        },
+        "https://companyfile.test/companies/mosaic-freight": {
+         "true_from": "2025-04-23",
+         "cands": []
+        },
+        "https://companyfile.test/companies/pemberton-analytics": {
+         "true_from": "2026-02-12",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2026-02-12T13:15:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2026-02-12",
+           "field": "founded_year",
+           "value": 2011,
+           "url": "https://companyfile.test/companies/pemberton-analytics",
+           "excerpt": "Year established for Pemberton Analytics is 2011."
+          },
+          {
+           "provider": "nimble",
+           "kind": "aggregator",
+           "published_at": "2026-02-12T13:15:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2026-02-12",
+           "field": "headcount_range",
+           "value": "501-1000",
+           "url": "https://companyfile.test/companies/pemberton-analytics",
+           "excerpt": "Pemberton Analytics has 669 employees on record."
+          }
+         ]
+        },
+        "https://companyfile.test/companies/tidemark-energy": {
+         "true_from": "2024-04-03",
+         "cands": []
+        },
+        "https://companyhub-directory.test/pemberton-analytics": {
+         "true_from": "2025-12-06",
+         "cands": []
+        },
+        "https://corvid-security.test/about/leadership": {
+         "true_from": "2023-12-25",
+         "cands": []
+        },
+        "https://corvid-security.test/company": {
+         "true_from": null,
+         "cands": []
+        },
+        "https://ferncliff-foods.test/about/leadership": {
+         "true_from": "2024-02-15",
+         "cands": []
+        },
+        "https://larkspur-health.test/executive-team": {
+         "true_from": "2024-04-24",
+         "cands": []
+        },
+        "https://marketwatcher-news.test/2025/04/pemberton-analytics-at-the-trade-fair": {
+         "true_from": "2025-04-10",
+         "cands": []
+        },
+        "https://ostrava-mobility.test/company": {
+         "true_from": null,
+         "cands": []
+        },
+        "https://pemberton-analytics.test/company": {
+         "true_from": "2021-03-22",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2021-03-22",
+           "field": "hq_city",
+           "value": "Galway",
+           "url": "https://pemberton-analytics.test/company",
+           "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region."
+          },
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2021-03-22",
+           "field": "legal_name",
+           "value": "Pemberton Analytics LLC",
+           "url": "https://pemberton-analytics.test/company",
+           "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract."
+          }
+         ]
+        },
+        "https://pemberton-analytics.test/executive-team": {
+         "true_from": "2022-07-07",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2022-07-07",
+           "field": "executives",
+           "title": "cfo",
+           "value": "Dmitri Beaumont",
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Dmitri Beaumont serves as pemberton-analytics.test chief financial officer."
+          },
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2022-07-07",
+           "field": "executives",
+           "title": "coo",
+           "value": "Selma Lowther",
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Selma Lowther is the chief operating officer of pemberton-analytics.test."
+          },
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2022-07-07",
+           "field": "executives",
+           "title": "cto",
+           "value": "Anika Ingram",
+           "url": "https://pemberton-analytics.test/executive-team",
+           "excerpt": "Engineering at pemberton-analytics.test answers to CTO Anika Ingram."
+          }
+         ]
+        },
+        "https://pemberton-analytics.test/leadership": {
+         "true_from": null,
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "own",
+           "published_at": null,
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": null,
+           "field": "ceo",
+           "value": "Nadia Varga",
+           "url": "https://pemberton-analytics.test/leadership",
+           "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics."
+          }
+         ]
+        },
+        "https://startupindex.test/companies/ostrava-mobility": {
+         "true_from": "2025-10-16",
+         "cands": []
+        },
+        "https://supplierfinder.test/pemberton-analytics": {
+         "true_from": "2025-05-11",
+         "cands": []
+        },
+        "https://techcurrent.test/2025/05/pemberton-analytics-bets-on-shelf-level-demand-forecasts": {
+         "true_from": "2025-05-13",
+         "cands": [
+          {
+           "provider": "nimble",
+           "kind": "news",
+           "published_at": "2025-05-13T07:15:00+00:00",
+           "retrieved_at": "2026-03-01T09:00:00+00:00",
+           "true_from": "2025-05-13",
+           "field": "ceo",
+           "value": "Priya Mensah",
+           "url": "https://techcurrent.test/2025/05/pemberton-analytics-bets-on-shelf-level-demand-forecasts",
+           "excerpt": "\"Our customers asked for this,\" said Pemberton Analytics CEO Priya Mensah."
+          }
+         ]
+        },
+        "https://tidemark-energy.test/about/leadership": {
+         "true_from": "2023-02-23",
+         "cands": []
+        },
+        "https://tidemark-energy.test/news/tidemark-energy-widens-its-reach": {
+         "true_from": "2025-03-14",
+         "cands": []
+        },
+        "https://tradepress-online.test/2025/04/pemberton-analytics-in-brief": {
+         "true_from": "2025-04-10",
+         "cands": []
+        },
+        "https://vendorlist.test/pemberton-analytics": {
+         "true_from": "2025-12-14",
+         "cands": []
+        }
+       }
+      }
+     ],
+     "history": {
+      "legal_name": [
+       {
+        "type": "initial",
+        "value": "Pemberton Analytics LLC",
+        "true_from": "2021-03-22",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://pemberton-analytics.test/company",
+          "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "hq_city": [
+       {
+        "type": "initial",
+        "value": "Galway",
+        "true_from": "2021-03-22",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://pemberton-analytics.test/company",
+          "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "ceo": [
+       {
+        "type": "initial",
+        "value": "Nadia Varga",
+        "true_from": null,
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://pemberton-analytics.test/leadership",
+          "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "founded_year": [
+       {
+        "type": "initial",
+        "value": 2011,
+        "true_from": "2026-02-12",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://companyfile.test/companies/pemberton-analytics",
+          "excerpt": "Year established for Pemberton Analytics is 2011.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "headcount_range": [
+       {
+        "type": "initial",
+        "value": "501-1000",
+        "true_from": "2026-02-12",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://companyfile.test/companies/pemberton-analytics",
+          "excerpt": "Pemberton Analytics has 669 employees on record.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "funding_total": [
+       {
+        "type": "initial",
+        "value": 83000000,
+        "true_from": "2026-01-28",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+          "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ],
+      "executives": [
+       {
+        "type": "initial",
+        "value": [
+         {
+          "title": "cfo",
+          "name": "Dmitri Beaumont"
+         },
+         {
+          "title": "coo",
+          "name": "Selma Lowther"
+         },
+         {
+          "title": "cto",
+          "name": "Anika Ingram"
+         }
+        ],
+        "true_from": "2022-07-07",
+        "learned_at": "2026-03-01T09:00:00+00:00",
+        "citations": [
+         {
+          "url": "https://pemberton-analytics.test/executive-team",
+          "excerpt": "Dmitri Beaumont serves as pemberton-analytics.test chief financial officer.",
+          "provider": "nimble"
+         },
+         {
+          "url": "https://pemberton-analytics.test/executive-team",
+          "excerpt": "Selma Lowther is the chief operating officer of pemberton-analytics.test.",
+          "provider": "nimble"
+         },
+         {
+          "url": "https://pemberton-analytics.test/executive-team",
+          "excerpt": "Engineering at pemberton-analytics.test answers to CTO Anika Ingram.",
+          "provider": "nimble"
+         }
+        ]
+       }
+      ]
+     },
+     "seen": {
+      "[\"legal_name\", null, \"Pemberton Analytics LLC\", \"https://pemberton-analytics.test/company\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"hq_city\", null, \"Galway\", \"https://pemberton-analytics.test/company\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"ceo\", null, \"Nadia Varga\", \"https://pemberton-analytics.test/leadership\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"ceo\", null, \"Priya Mensah\", \"https://techcurrent.test/2025/05/pemberton-analytics-bets-on-shelf-level-demand-forecasts\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"founded_year\", null, 2011, \"https://companyfile.test/companies/pemberton-analytics\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"headcount_range\", null, \"501-1000\", \"https://companyfile.test/companies/pemberton-analytics\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"funding_total\", null, 83000000, \"https://businessbeat.test/2026/01/pemberton-analytics-profile\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"executives\", \"cfo\", \"Dmitri Beaumont\", \"https://pemberton-analytics.test/executive-team\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"executives\", \"coo\", \"Selma Lowther\", \"https://pemberton-analytics.test/executive-team\", \"nimble\"]": "2026-03-01T09:00:00+00:00",
+      "[\"executives\", \"cto\", \"Anika Ingram\", \"https://pemberton-analytics.test/executive-team\", \"nimble\"]": "2026-03-01T09:00:00+00:00"
+     }
+    }
+   ],
+   "idempotency": [
+    {
+     "user": "u_ada",
+     "method": "POST",
+     "path": "/dossiers",
+     "key": "k0",
+     "fp": "{\"domain\":\"halvorsen-robotics.test\"}",
+     "body": {
+      "dossier_id": "d_1",
+      "domain": "halvorsen-robotics.test",
+      "state": "building"
+     }
+    },
+    {
+     "user": "u_ada",
+     "method": "POST",
+     "path": "/dossiers",
+     "key": "k1",
+     "fp": "{\"domain\":\"pemberton-analytics.test\"}",
+     "body": {
+      "dossier_id": "d_2",
+      "domain": "pemberton-analytics.test",
+      "state": "building"
+     }
+    },
+    {
+     "user": "u_ada",
+     "method": "POST",
+     "path": "/dossiers/halvorsen-robotics.test/refresh",
+     "key": "r1",
+     "fp": "",
+     "body": {
+      "dossier_id": "d_1",
+      "domain": "halvorsen-robotics.test",
+      "state": "building"
+     }
+    }
+   ],
+   "next_dossier": 3,
+   "changes": [
+    {
+     "seq": 1,
+     "domain": "halvorsen-robotics.test",
+     "field": "ceo",
+     "type": "change",
+     "from": "Priya Dalton",
+     "to": "Marcus Abbott",
+     "true_from": "2026-03-17",
+     "learned_at": "2026-03-02T09:00:00+00:00"
+    }
+   ],
+   "next_seq": 2,
+   "schema": 3
+  }
+ },
+ "answers": {
+  "asof0": {
+   "dossier_id": "d_1",
+   "domain": "halvorsen-robotics.test",
+   "state": "ready",
+   "researched_at": "2026-03-01T09:00:00+00:00",
+   "spent_units": 55,
+   "fields": {
+    "legal_name": {
+     "value": "Halvorsen Robotics AS",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://companies-register.test/entity/84134936/officers",
+       "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+       "provider": "nimble"
+      },
+      {
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Halvorsen Robotics AS",
+       "url": "https://companies-register.test/entity/84134936/officers",
+       "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+       "provider": "nimble",
+       "kind": "filing",
+       "published_at": "2025-07-27T17:45:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2025-07-27",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Halvorsen Robotics AS",
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": "2025-07-27",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "hq_city": {
+     "value": "Valencia",
+     "status": "contested",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Valencia",
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Utrecht",
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+       "provider": "nimble",
+       "kind": "aggregator",
+       "published_at": "2025-11-08T08:00:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2025-11-08",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": null,
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "ceo": {
+     "value": "Priya Dalton",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/leadership",
+       "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Priya Dalton",
+       "url": "https://halvorsen-robotics.test/leadership",
+       "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2023-05-13",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2023-05-13",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "founded_year": {
+     "value": 2019,
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://companies-register.test/entity/84134936",
+       "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": 2019,
+       "url": "https://companies-register.test/entity/84134936",
+       "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+       "provider": "nimble",
+       "kind": "filing",
+       "published_at": "2025-04-14T09:30:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2025-04-14",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-04-14",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "headcount_range": {
+     "value": "1001-5000",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "1001-5000",
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+       "provider": "nimble",
+       "kind": "aggregator",
+       "published_at": "2025-11-08T08:00:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2025-11-08",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-11-08",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "funding_total": {
+     "value": 75000000,
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+       "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": 75000000,
+       "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+       "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+       "provider": "nimble",
+       "kind": "news",
+       "published_at": "2025-04-17T15:30:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2025-04-17",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-04-17",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "executives": {
+     "value": [
+      {
+       "title": "cto",
+       "name": "Dmitri Fenwick"
+      }
+     ],
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/executive-team",
+       "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Dmitri Fenwick",
+       "url": "https://halvorsen-robotics.test/executive-team",
+       "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2023-10-06",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true,
+       "title": "cto"
+      }
+     ],
+     "true_from": "2023-10-06",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    }
+   }
+  },
+  "asof1": {
+   "dossier_id": "d_1",
+   "domain": "halvorsen-robotics.test",
+   "state": "ready",
+   "researched_at": "2026-03-02T09:00:00+00:00",
+   "spent_units": 110,
+   "fields": {
+    "legal_name": {
+     "value": "Halvorsen Robotics AS",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://companies-register.test/entity/84134936/officers",
+       "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+       "provider": "nimble"
+      },
+      {
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Halvorsen Robotics AS",
+       "url": "https://companies-register.test/entity/84134936/officers",
+       "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+       "provider": "nimble",
+       "kind": "filing",
+       "published_at": "2025-07-27T17:45:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-07-27",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Halvorsen Robotics AS",
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": "2025-07-27",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "hq_city": {
+     "value": "Valencia",
+     "status": "contested",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Valencia",
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Utrecht",
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+       "provider": "nimble",
+       "kind": "aggregator",
+       "published_at": "2025-11-08T08:00:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-11-08",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": null,
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "ceo": {
+     "value": "Marcus Abbott",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/leadership",
+       "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+       "provider": "nimble"
+      },
+      {
+       "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+       "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Marcus Abbott",
+       "url": "https://halvorsen-robotics.test/leadership",
+       "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2026-03-17",
+       "learned_at": "2026-03-02T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Marcus Abbott",
+       "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+       "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+       "provider": "nimble",
+       "kind": "news",
+       "published_at": "2026-03-18T13:15:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2026-03-18",
+       "learned_at": "2026-03-02T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": "2026-03-17",
+     "learned_at": "2026-03-02T09:00:00+00:00"
+    },
+    "founded_year": {
+     "value": 2019,
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://companies-register.test/entity/84134936",
+       "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": 2019,
+       "url": "https://companies-register.test/entity/84134936",
+       "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+       "provider": "nimble",
+       "kind": "filing",
+       "published_at": "2025-04-14T09:30:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-04-14",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-04-14",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "headcount_range": {
+     "value": "1001-5000",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "1001-5000",
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+       "provider": "nimble",
+       "kind": "aggregator",
+       "published_at": "2025-11-08T08:00:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-11-08",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-11-08",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "funding_total": {
+     "value": 75000000,
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+       "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": 75000000,
+       "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+       "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+       "provider": "nimble",
+       "kind": "news",
+       "published_at": "2025-04-17T15:30:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-04-17",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-04-17",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "executives": {
+     "value": [
+      {
+       "title": "cto",
+       "name": "Dmitri Fenwick"
+      }
+     ],
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/executive-team",
+       "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Dmitri Fenwick",
+       "url": "https://halvorsen-robotics.test/executive-team",
+       "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2023-10-06",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true,
+       "title": "cto"
+      }
+     ],
+     "true_from": "2023-10-06",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    }
+   }
+  },
+  "hist": {
+   "domain": "halvorsen-robotics.test",
+   "fields": {
+    "legal_name": [
+     {
+      "type": "initial",
+      "value": "Halvorsen Robotics AS",
+      "true_from": "2025-07-27",
+      "learned_at": "2026-03-01T09:00:00+00:00",
+      "citations": [
+       {
+        "url": "https://companies-register.test/entity/84134936/officers",
+        "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+        "provider": "nimble"
+       },
+       {
+        "url": "https://halvorsen-robotics.test/company",
+        "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+        "provider": "nimble"
+       }
+      ]
+     }
+    ],
+    "hq_city": [
+     {
+      "type": "initial",
+      "value": "Valencia",
+      "true_from": null,
+      "learned_at": "2026-03-01T09:00:00+00:00",
+      "citations": [
+       {
+        "url": "https://halvorsen-robotics.test/company",
+        "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+        "provider": "nimble"
+       }
+      ]
+     }
+    ],
+    "ceo": [
+     {
+      "type": "initial",
+      "value": "Priya Dalton",
+      "true_from": "2023-05-13",
+      "learned_at": "2026-03-01T09:00:00+00:00",
+      "citations": [
+       {
+        "url": "https://halvorsen-robotics.test/leadership",
+        "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+        "provider": "nimble"
+       }
+      ]
+     },
+     {
+      "type": "change",
+      "value": "Marcus Abbott",
+      "true_from": "2026-03-17",
+      "learned_at": "2026-03-02T09:00:00+00:00",
+      "citations": [
+       {
+        "url": "https://halvorsen-robotics.test/leadership",
+        "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+        "provider": "nimble"
+       },
+       {
+        "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+        "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+        "provider": "nimble"
+       }
+      ]
+     }
+    ],
+    "founded_year": [
+     {
+      "type": "initial",
+      "value": 2019,
+      "true_from": "2025-04-14",
+      "learned_at": "2026-03-01T09:00:00+00:00",
+      "citations": [
+       {
+        "url": "https://companies-register.test/entity/84134936",
+        "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+        "provider": "nimble"
+       }
+      ]
+     }
+    ],
+    "headcount_range": [
+     {
+      "type": "initial",
+      "value": "1001-5000",
+      "true_from": "2025-11-08",
+      "learned_at": "2026-03-01T09:00:00+00:00",
+      "citations": [
+       {
+        "url": "https://startupindex.test/companies/halvorsen-robotics",
+        "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+        "provider": "nimble"
+       }
+      ]
+     }
+    ],
+    "funding_total": [
+     {
+      "type": "initial",
+      "value": 75000000,
+      "true_from": "2025-04-17",
+      "learned_at": "2026-03-01T09:00:00+00:00",
+      "citations": [
+       {
+        "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+        "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+        "provider": "nimble"
+       }
+      ]
+     }
+    ],
+    "executives": [
+     {
+      "type": "initial",
+      "value": [
+       {
+        "title": "cto",
+        "name": "Dmitri Fenwick"
+       }
+      ],
+      "true_from": "2023-10-06",
+      "learned_at": "2026-03-01T09:00:00+00:00",
+      "citations": [
+       {
+        "url": "https://halvorsen-robotics.test/executive-team",
+        "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+        "provider": "nimble"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "vals": {
+   "domain": "halvorsen-robotics.test",
+   "true_at": "2025-01-01",
+   "as_of": "2026-03-01T12:00:00Z",
+   "fields": {
+    "legal_name": {
+     "value": null,
+     "true_from": null,
+     "citations": []
+    },
+    "hq_city": {
+     "value": null,
+     "true_from": null,
+     "citations": []
+    },
+    "ceo": {
+     "value": "Priya Dalton",
+     "true_from": "2023-05-13",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/leadership",
+       "excerpt": "As CEO of Halvorsen Robotics, Priya Dalton sets the company's direction.",
+       "provider": "nimble"
+      }
+     ]
+    },
+    "founded_year": {
+     "value": null,
+     "true_from": null,
+     "citations": []
+    },
+    "headcount_range": {
+     "value": null,
+     "true_from": null,
+     "citations": []
+    },
+    "funding_total": {
+     "value": null,
+     "true_from": null,
+     "citations": []
+    },
+    "executives": {
+     "value": [
+      {
+       "title": "cto",
+       "name": "Dmitri Fenwick"
+      }
+     ],
+     "true_from": "2023-10-06",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/executive-team",
+       "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+       "provider": "nimble"
+      }
+     ]
+    }
+   }
+  },
+  "vals2": {
+   "domain": "halvorsen-robotics.test",
+   "true_at": "2026-03-20",
+   "as_of": "2026-03-02T09:00:00+00:00",
+   "fields": {
+    "legal_name": {
+     "value": "Halvorsen Robotics AS",
+     "true_from": "2025-07-27",
+     "citations": [
+      {
+       "url": "https://companies-register.test/entity/84134936/officers",
+       "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+       "provider": "nimble"
+      }
+     ]
+    },
+    "hq_city": {
+     "value": "Utrecht",
+     "true_from": "2025-11-08",
+     "citations": [
+      {
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+       "provider": "nimble"
+      }
+     ]
+    },
+    "ceo": {
+     "value": "Marcus Abbott",
+     "true_from": "2026-03-17",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/leadership",
+       "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+       "provider": "nimble"
+      },
+      {
+       "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+       "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+       "provider": "nimble"
+      }
+     ]
+    },
+    "founded_year": {
+     "value": 2019,
+     "true_from": "2025-04-14",
+     "citations": [
+      {
+       "url": "https://companies-register.test/entity/84134936",
+       "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+       "provider": "nimble"
+      }
+     ]
+    },
+    "headcount_range": {
+     "value": "1001-5000",
+     "true_from": "2025-11-08",
+     "citations": [
+      {
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+       "provider": "nimble"
+      }
+     ]
+    },
+    "funding_total": {
+     "value": 75000000,
+     "true_from": "2025-04-17",
+     "citations": [
+      {
+       "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+       "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+       "provider": "nimble"
+      }
+     ]
+    },
+    "executives": {
+     "value": [
+      {
+       "title": "cto",
+       "name": "Dmitri Fenwick"
+      }
+     ],
+     "true_from": "2023-10-06",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/executive-team",
+       "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+       "provider": "nimble"
+      }
+     ]
+    }
+   }
+  },
+  "feed": {
+   "changes": [
+    {
+     "seq": 1,
+     "domain": "halvorsen-robotics.test",
+     "field": "ceo",
+     "type": "change",
+     "from": "Priya Dalton",
+     "to": "Marcus Abbott",
+     "true_from": "2026-03-17",
+     "learned_at": "2026-03-02T09:00:00+00:00"
+    }
+   ],
+   "has_more": false
+  },
+  "cur": {
+   "dossier_id": "d_1",
+   "domain": "halvorsen-robotics.test",
+   "state": "ready",
+   "researched_at": "2026-03-02T09:00:00+00:00",
+   "spent_units": 110,
+   "fields": {
+    "legal_name": {
+     "value": "Halvorsen Robotics AS",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://companies-register.test/entity/84134936/officers",
+       "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+       "provider": "nimble"
+      },
+      {
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Halvorsen Robotics AS",
+       "url": "https://companies-register.test/entity/84134936/officers",
+       "excerpt": "The register records Halvorsen Robotics AS as the registered name of the company trading as Halvorsen Robotics.",
+       "provider": "nimble",
+       "kind": "filing",
+       "published_at": "2025-07-27T17:45:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-07-27",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Halvorsen Robotics AS",
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Halvorsen Robotics trades under the registered name Halvorsen Robotics AS in all of its markets.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": "2025-07-27",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "hq_city": {
+     "value": "Valencia",
+     "status": "contested",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Valencia",
+       "url": "https://halvorsen-robotics.test/company",
+       "excerpt": "Based in Valencia, Halvorsen Robotics serves customers across the region.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Utrecht",
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Halvorsen Robotics is headquartered in Utrecht.",
+       "provider": "nimble",
+       "kind": "aggregator",
+       "published_at": "2025-11-08T08:00:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-11-08",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": null,
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "ceo": {
+     "value": "Marcus Abbott",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/leadership",
+       "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+       "provider": "nimble"
+      },
+      {
+       "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+       "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Marcus Abbott",
+       "url": "https://halvorsen-robotics.test/leadership",
+       "excerpt": "Halvorsen Robotics is led by chief executive Marcus Abbott.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2026-03-17",
+       "learned_at": "2026-03-02T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Marcus Abbott",
+       "url": "https://metroherald.test/2026/03/halvorsen-robotics-names-new-chief-executive",
+       "excerpt": "Marcus Abbott took over as chief executive of Halvorsen Robotics this month.",
+       "provider": "nimble",
+       "kind": "news",
+       "published_at": "2026-03-18T13:15:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2026-03-18",
+       "learned_at": "2026-03-02T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": "2026-03-17",
+     "learned_at": "2026-03-02T09:00:00+00:00"
+    },
+    "founded_year": {
+     "value": 2019,
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://companies-register.test/entity/84134936",
+       "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": 2019,
+       "url": "https://companies-register.test/entity/84134936",
+       "excerpt": "Halvorsen Robotics was incorporated in 2019.",
+       "provider": "nimble",
+       "kind": "filing",
+       "published_at": "2025-04-14T09:30:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-04-14",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-04-14",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "headcount_range": {
+     "value": "1001-5000",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "1001-5000",
+       "url": "https://startupindex.test/companies/halvorsen-robotics",
+       "excerpt": "Estimated staff at Halvorsen Robotics: 3,148 employees.",
+       "provider": "nimble",
+       "kind": "aggregator",
+       "published_at": "2025-11-08T08:00:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-11-08",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-11-08",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "funding_total": {
+     "value": 75000000,
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+       "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": 75000000,
+       "url": "https://techcurrent.test/2025/04/halvorsen-robotics-eyes-new-markets",
+       "excerpt": "Investors have put US$75 million of investment into Halvorsen Robotics so far.",
+       "provider": "nimble",
+       "kind": "news",
+       "published_at": "2025-04-17T15:30:00+00:00",
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2025-04-17",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2025-04-17",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "executives": {
+     "value": [
+      {
+       "title": "cto",
+       "name": "Dmitri Fenwick"
+      }
+     ],
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://halvorsen-robotics.test/executive-team",
+       "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Dmitri Fenwick",
+       "url": "https://halvorsen-robotics.test/executive-team",
+       "excerpt": "Dmitri Fenwick is the chief technology officer of halvorsen-robotics.test.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-02T09:00:00+00:00",
+       "true_from": "2023-10-06",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true,
+       "title": "cto"
+      }
+     ],
+     "true_from": "2023-10-06",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    }
+   }
+  },
+  "cur2": {
+   "dossier_id": "d_2",
+   "domain": "pemberton-analytics.test",
+   "state": "ready",
+   "researched_at": "2026-03-01T09:00:00+00:00",
+   "spent_units": 53,
+   "fields": {
+    "legal_name": {
+     "value": "Pemberton Analytics LLC",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://pemberton-analytics.test/company",
+       "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Pemberton Analytics LLC",
+       "url": "https://pemberton-analytics.test/company",
+       "excerpt": "The registered name of Pemberton Analytics is Pemberton Analytics LLC, and that name is on every contract.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2021-03-22",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2021-03-22",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "hq_city": {
+     "value": "Galway",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://pemberton-analytics.test/company",
+       "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Galway",
+       "url": "https://pemberton-analytics.test/company",
+       "excerpt": "Based in Galway, Pemberton Analytics serves customers across the region.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2021-03-22",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2021-03-22",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "ceo": {
+     "value": "Nadia Varga",
+     "status": "contested",
+     "citations": [
+      {
+       "url": "https://pemberton-analytics.test/leadership",
+       "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Nadia Varga",
+       "url": "https://pemberton-analytics.test/leadership",
+       "excerpt": "Nadia Varga is the chief executive of Pemberton Analytics.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": null,
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      },
+      {
+       "value": "Priya Mensah",
+       "url": "https://techcurrent.test/2025/05/pemberton-analytics-bets-on-shelf-level-demand-forecasts",
+       "excerpt": "\"Our customers asked for this,\" said Pemberton Analytics CEO Priya Mensah.",
+       "provider": "nimble",
+       "kind": "news",
+       "published_at": "2025-05-13T07:15:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2025-05-13",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": false
+      }
+     ],
+     "true_from": null,
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "founded_year": {
+     "value": 2011,
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://companyfile.test/companies/pemberton-analytics",
+       "excerpt": "Year established for Pemberton Analytics is 2011.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": 2011,
+       "url": "https://companyfile.test/companies/pemberton-analytics",
+       "excerpt": "Year established for Pemberton Analytics is 2011.",
+       "provider": "nimble",
+       "kind": "aggregator",
+       "published_at": "2026-02-12T13:15:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2026-02-12",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2026-02-12",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "headcount_range": {
+     "value": "501-1000",
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://companyfile.test/companies/pemberton-analytics",
+       "excerpt": "Pemberton Analytics has 669 employees on record.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "501-1000",
+       "url": "https://companyfile.test/companies/pemberton-analytics",
+       "excerpt": "Pemberton Analytics has 669 employees on record.",
+       "provider": "nimble",
+       "kind": "aggregator",
+       "published_at": "2026-02-12T13:15:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2026-02-12",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2026-02-12",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "funding_total": {
+     "value": 83000000,
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+       "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": 83000000,
+       "url": "https://businessbeat.test/2026/01/pemberton-analytics-profile",
+       "excerpt": "Pemberton Analytics has raised $83M in total equity funding.",
+       "provider": "nimble",
+       "kind": "news",
+       "published_at": "2026-01-28T10:00:00+00:00",
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2026-01-28",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true
+      }
+     ],
+     "true_from": "2026-01-28",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    },
+    "executives": {
+     "value": [
+      {
+       "title": "cfo",
+       "name": "Dmitri Beaumont"
+      },
+      {
+       "title": "coo",
+       "name": "Selma Lowther"
+      },
+      {
+       "title": "cto",
+       "name": "Anika Ingram"
+      }
+     ],
+     "status": "known",
+     "citations": [
+      {
+       "url": "https://pemberton-analytics.test/executive-team",
+       "excerpt": "Dmitri Beaumont serves as pemberton-analytics.test chief financial officer.",
+       "provider": "nimble"
+      },
+      {
+       "url": "https://pemberton-analytics.test/executive-team",
+       "excerpt": "Selma Lowther is the chief operating officer of pemberton-analytics.test.",
+       "provider": "nimble"
+      },
+      {
+       "url": "https://pemberton-analytics.test/executive-team",
+       "excerpt": "Engineering at pemberton-analytics.test answers to CTO Anika Ingram.",
+       "provider": "nimble"
+      }
+     ],
+     "candidates": [
+      {
+       "value": "Dmitri Beaumont",
+       "url": "https://pemberton-analytics.test/executive-team",
+       "excerpt": "Dmitri Beaumont serves as pemberton-analytics.test chief financial officer.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2022-07-07",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true,
+       "title": "cfo"
+      },
+      {
+       "value": "Selma Lowther",
+       "url": "https://pemberton-analytics.test/executive-team",
+       "excerpt": "Selma Lowther is the chief operating officer of pemberton-analytics.test.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2022-07-07",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true,
+       "title": "coo"
+      },
+      {
+       "value": "Anika Ingram",
+       "url": "https://pemberton-analytics.test/executive-team",
+       "excerpt": "Engineering at pemberton-analytics.test answers to CTO Anika Ingram.",
+       "provider": "nimble",
+       "kind": "own",
+       "published_at": null,
+       "retrieved_at": "2026-03-01T09:00:00+00:00",
+       "true_from": "2022-07-07",
+       "learned_at": "2026-03-01T09:00:00+00:00",
+       "selected": true,
+       "title": "cto"
+      }
+     ],
+     "true_from": "2022-07-07",
+     "learned_at": "2026-03-01T09:00:00+00:00"
+    }
+   }
+  }
+ }
+}
