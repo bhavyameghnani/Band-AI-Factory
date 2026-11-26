@@ -289,7 +289,10 @@ def _call(port, method, path, body=None, headers=None):
 def test_kill9_restart_preserves_state_and_builds_killed_midrun_revert():
     mock("/_mock/reset", {"epoch": 0})
     data = tempfile.mkdtemp(prefix="dossier-kill-")
-    port = int(os.environ.get("RESTART_PORT", "8097"))
+    import socket
+    with socket.socket() as sk:  # a fresh free port: never talk to a leftover service from an earlier run
+        sk.bind(("127.0.0.1", 0))
+        port = sk.getsockname()[1]
     p = _start(port, data)
     try:
         assert _call(port, "POST", "/_test/reset", FX)[0] == 204

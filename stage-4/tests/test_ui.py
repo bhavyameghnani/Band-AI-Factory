@@ -4,7 +4,14 @@ import pytest
 
 pw = pytest.importorskip("playwright.sync_api")
 MOCK = os.environ.get("MOCK_URL", "http://localhost:8090")
-PORT = int(os.environ.get("UI_PORT", "8099"))
+def _free_port():
+    import socket
+    with socket.socket() as sk:
+        sk.bind(("127.0.0.1", 0))
+        return sk.getsockname()[1]
+
+
+PORT = int(os.environ.get("UI_PORT") or _free_port())
 BASE = f"http://127.0.0.1:{PORT}"
 SHOTS = os.environ.get("UI_SHOTS")
 ADMIN = {"X-Mock-Admin": os.environ.get("MOCK_ADMIN_TOKEN", "local-admin")}
@@ -132,7 +139,7 @@ def test_list_research_dossier_flow(page):
     research(pg, "  WWW.Halvorsen-Robotics.TEST. ")
     pg.wait_for_url(f"**/dossiers/{D}")
     assert tid(pg, "dossier-domain").inner_text() == D
-    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    pg.wait_for_function("(document.querySelector('[data-testid=dossier-state]')||{}).innerText==='ready'", timeout=20000)
     assert tid(pg, "dossier-researched-at").count() == 1
     assert tid(pg, "dossier-spent").get_attribute("data-units").isdigit()
     api = call("GET", f"/dossiers/{D}", headers={"Authorization": "Bearer " + pg.evaluate("localStorage.getItem('dossier_token')")})[1]
@@ -184,9 +191,9 @@ def test_refresh_evidence_contested(page):
     signup(pg)
     research(pg)
     pg.wait_for_url(f"**/dossiers/{D}")
-    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    pg.wait_for_function("(document.querySelector('[data-testid=dossier-state]')||{}).innerText==='ready'", timeout=20000)
     tid(pg, "dossier-refresh").click()
-    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    pg.wait_for_function("(document.querySelector('[data-testid=dossier-state]')||{}).innerText==='ready'", timeout=20000)
     assert tid(pg, "refresh-error").count() == 0
     tid(pg, "dossier-reload").click()
     tid(pg, "dossier-evidence-link").click()
@@ -248,7 +255,7 @@ def test_uncertain_retry_same_key(page):
     tid(pg, "research-submit").click()
     pg.wait_for_url(f"**/dossiers/{D}")
     assert len(keys) == 2 and keys[0] == keys[1]
-    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    pg.wait_for_function("(document.querySelector('[data-testid=dossier-state]')||{}).innerText==='ready'", timeout=20000)
     assert tid(pg, "research-uncertain").count() == 0 and tid(pg, "research-error").count() == 0
     log = json.loads(urllib.request.urlopen(urllib.request.Request(MOCK + "/_mock/log", headers=ADMIN)).read())["calls"]
     assert sum(1 for x in log if x["method"] == "research") == 1  # exactly one build
@@ -272,7 +279,7 @@ def test_uncertain_retry_same_key(page):
     tid(pg, "dossier-refresh").click()
     pg.wait_for_function("document.querySelector('[data-testid=refresh-uncertain]')===null", timeout=10000)
     assert len(rkeys) == 2 and rkeys[0] == rkeys[1]
-    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    pg.wait_for_function("(document.querySelector('[data-testid=dossier-state]')||{}).innerText==='ready'", timeout=20000)
     log = json.loads(urllib.request.urlopen(urllib.request.Request(MOCK + "/_mock/log", headers=ADMIN)).read())["calls"]
     assert sum(1 for x in log if x["method"] == "research") == 2
 
@@ -283,7 +290,7 @@ def test_latest_read_wins(page):
     signup(pg)
     research(pg)
     pg.wait_for_url(f"**/dossiers/{D}")
-    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    pg.wait_for_function("(document.querySelector('[data-testid=dossier-state]')||{}).innerText==='ready'", timeout=20000)
     n = {"c": 0}
 
     def slow_first(route):
@@ -301,7 +308,7 @@ def test_latest_read_wins(page):
     call("POST", f"/dossiers/{D}/refresh", headers={"Authorization": "Bearer " + tok, "Idempotency-Key": "x1"})
     tid(pg, "dossier-reload").click()
     time.sleep(2.5)
-    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    pg.wait_for_function("(document.querySelector('[data-testid=dossier-state]')||{}).innerText==='ready'", timeout=20000)
 
 
 CONTRAST_JS = """() => {
@@ -331,7 +338,7 @@ def test_keyboard_focus_and_contrast(page):
     signup(pg)
     research(pg)
     pg.wait_for_url(f"**/dossiers/{D}")
-    pg.wait_for_function("document.querySelector('[data-testid=dossier-state]').innerText==='ready'", timeout=20000)
+    pg.wait_for_function("(document.querySelector('[data-testid=dossier-state]')||{}).innerText==='ready'", timeout=20000)
     assert pg.evaluate(CONTRAST_JS) == []
     pg.goto(BASE + f"/dossiers/{D}/evidence")
     tid(pg, "evidence-hq_city").wait_for()
