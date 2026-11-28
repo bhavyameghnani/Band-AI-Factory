@@ -80,7 +80,7 @@ The owner gave no code, debugging hints or approvals. Every line under `stage-*/
 
 ## Known limits
 
-- Live providers were exercised only by the single `runway.com` build in `dossier-runway.com.json`. All gates ran against the mock web.
+- Live providers are untested. All gates and the official harness run used the mock web. The live `runway.com` build was attempted, but Nimble rejected our API key (401) before any unit was spent, so `dossier-runway.com.json` is not included.
 - In stage 4, investors are API only, with no UI block.
 - The spend journal survives a process kill, but not necessarily a power loss.
 - After importing an export taken mid-batch, a batch's spend can exceed the sum of its dossiers. The spec is silent on this, and the batch stays within budget.
