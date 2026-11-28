@@ -1,4 +1,4 @@
-# FACTORY
+# FACTORY: Lights Out
 
 A seven-seat software factory in Band Desktop. Every seat runs Claude Code. Each piece of work goes through the same five steps: **ledger → build → review → release gate → seal**. Each step has exactly one owner, and nothing skips a step.
 
@@ -22,6 +22,10 @@ The mandates are in `mandates/`, one per seat, named after the seat. They descri
 2. Allow Band messaging commands in `~/.claude/settings.json`: `Bash(band send:*)`, `Bash(band reply:*)`, `Bash(band ack:*)`, `Bash(band inbox:*)`. Without these, Auto mode's permission classifier blocks seat-to-seat messages (see *What failed*).
 3. Optional: start Cognee locally so the steward has shared memory, and add it as a user-scope MCP server at `http://localhost:8765/mcp`. Start it with `docker run -d --restart unless-stopped --name cognee -e TRANSPORT_MODE=http --env-file ~/.cognee.env -p 8765:8000 cognee/cognee-mcp:main`, with the env file holding `LLM_API_KEY`. Don't use `--rm`: a Docker restart would delete the container. Start the seats after Cognee is healthy. With Cognee down, the steward carries on without memory.
 4. Create one room with all seven seats and send the dispatcher the stage dispatch. The dispatch states the goal and the acceptance bar (reviewer approval plus a passing gate on the same revision), and explains how seats message each other.
+
+## Memory-aware agents
+
+The steward is the factory's institutional memory. Every mandate ends with "send steward lessons". The steward stores each lesson with its source item and git revision, sends each stage a brief of at most 15 lines (advisory: spec and review win), and corrects a brief when measured data contradicts it. The backing store is a local Cognee knowledge graph exposed to all seats over MCP. In this run Cognee was lost on day 1 (see *What failed*), so the same lessons travelled as room messages. Screenshots and a real brief are in `docs/cognee/`.
 
 ## Design choices and why
 
